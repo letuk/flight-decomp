@@ -3,9 +3,6 @@ address,type,name,size
 0x00401000,stub,ATL::CComBSTR::~CComBSTR,10
 0x00401070,stub,operator delete,22
 0x00401500,library,`vector destructor iterator',35
-0x00401540,stub,`dynamic initializer for 'theApp'',100
-0x004015b0,stub,FlightApp::`scalar deleting destructor',38
-0x004020d0,stub,ApplyPlatformOverride,326
 0x004027d0,library,std::bad_alloc::bad_alloc,29
 0x00402810,library,CWinApp::SupportsAutosaveAtRestart,10
 0x00402820,library,CWinApp::SupportsAutosaveAtInterval,10
@@ -13,9 +10,12 @@ address,type,name,size
 0x00402840,library,CWinApp::SupportsRestartManager,10
 0x00402860,library,std::bad_alloc::`scalar deleting destructor',41
 0x00402890,library,StringCchPrintfW,97
+0x0043ff80,library,std::vector<TraceEvent>::push_back,95
+0x0044fb50,stub,EtwProvider::EtwProvider,1029
 0x00450210,stub,EtwProvider::IsEnabled,82
 0x0046e940,stub,DetectPlatform,1002
 0x004a9fb0,stub,Func_004a9fb0,3
+0x004b27a0,library,std::vector<TraceEvent>::_Reserve,89
 0x006f4180,stub,Engine_Initialize,688
 0x006f4e40,stub,Engine_Shutdown,665
 0x0071e910,stub,Func_0071e910,98
@@ -93,6 +93,7 @@ address,type,name,size
 0x0100d4fc,global,SID_MainLoopClient,16
 0x0100d5f8,global,s_FLIGHTMAIN,22
 0x0100d708,vtable,FlightApp::`vftable',
+0x0103ef00,global,g_loadingTraceDescriptors,12
 0x01160a00,global,__security_cookie,4
 0x01187504,global,g_gdiplusStatus,4
 0x01187618,global,g_data_01187618,
@@ -184,3 +185,5 @@ address,type,name,size
 0x01485390,global,theApp.m_unkC0,4
 0x01485c30,global,g_localizedStrings,4
 0x01487360,global,g_serviceRegistry,4
+0x01489620,global,g_configRecords,16
+0x01489630,global,g_configKeys,12

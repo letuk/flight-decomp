@@ -2,24 +2,24 @@ va,size,name,origin,status,match,source,note
 0x00401000,10,ATL::CComBSTR::~CComBSTR,atl,library,,,ATL inline
 0x00401010,84,Mem_AllocZeroed,game,reconstructed,,src/engine/Memory.h:27,"engine allocator: _aligned_malloc(size,8) + memset 0; inits memory system on first use; 0xBAADF00D fault on failure unless g_memFlags&2"
 0x00401070,22,operator delete,game,matching,100.00,,engine replacement: if (p) _aligned_free(p)
-0x00401090,128,FileVersionInfo::GetFileVersion,game,reconstructed,,src/flight/FlightApp.cpp:69,VS_FIXEDFILEINFO file version; this in EDX
-0x00401110,128,FileVersionInfo::GetVersion,game,reconstructed,,src/flight/FlightApp.cpp:94,"same fields as GetFileVersion, separate body"
-0x00401190,121,FileVersionInfo::GetFileVersionString,game,reconstructed,21.14,src/flight/FlightApp.cpp:119,%u.%u.%u.%u into wchar_t[32]
-0x00401210,135,FileVersionInfo::Load,game,reconstructed,44.60,src/flight/FlightApp.cpp:133,this in EDI
-0x004012a0,134,FileVersionInfo::LoadFromCurrentModule,game,reconstructed,,src/flight/FlightApp.cpp:155,this in ECX
-0x00401330,179,FileVersionInfo::GetProductName,game,reconstructed,40.24,src/flight/FlightApp.cpp:167,\StringFileInfo\%04x%04x\ProductName into wchar_t[128]
-0x004013f0,262,,game,identified,,,"ETW 'Loading' event helper: creates g_etwProvider lazily (ctor 0x0044fb50), calls provider+0x3c"
+0x00401090,128,FileVersionInfo::GetFileVersion,game,reconstructed,,src/flight/FlightApp.cpp:72,VS_FIXEDFILEINFO file version; this in EDX
+0x00401110,128,FileVersionInfo::GetVersion,game,reconstructed,,src/flight/FlightApp.cpp:97,"same fields as GetFileVersion, separate body"
+0x00401190,121,FileVersionInfo::GetFileVersionString,game,reconstructed,21.14,src/flight/FlightApp.cpp:122,%u.%u.%u.%u into wchar_t[32]
+0x00401210,135,FileVersionInfo::Load,game,reconstructed,44.60,src/flight/FlightApp.cpp:136,this in EDI
+0x004012a0,134,FileVersionInfo::LoadFromCurrentModule,game,reconstructed,,src/flight/FlightApp.cpp:158,this in ECX
+0x00401330,179,FileVersionInfo::GetProductName,game,reconstructed,40.24,src/flight/FlightApp.cpp:170,\StringFileInfo\%04x%04x\ProductName into wchar_t[128]
+0x004013f0,262,CreateLoadingTrace,game,reconstructed,30.28,src/flight/FlightApp.cpp:194,creates a 'Loading' trace event; initializes g_startupTrace/g_shutdownTrace
 0x00401500,35,`vector destructor iterator',crt,library,,,compiler generated
-0x00401530,6,FlightApp::GetMessageMap,game,matching,100.00,src/flight/FlightApp.cpp:195,returns 0x0100d5f0; vtable slot 12
-0x00401540,100,`dynamic initializer for 'theApp'',game,identified,6.67,,"FlightApp::FlightApp inlined: CWinApp(NULL), CreateEventW(NULL,FALSE,FALSE,L""FLIGHTMAIN""), closes it on ERROR_ALREADY_EXISTS"
-0x004015b0,38,FlightApp::`scalar deleting destructor',game,identified,62.50,,vtable slot 1; frees with _aligned_free
-0x004015e0,360,FlightApp::~FlightApp,game,reconstructed,75.00,src/flight/FlightApp.cpp:369,"LTCG custom convention: this in EDI; closes event at +0xb8, cleanup of +0xbc uses GetCommandLineW"
-0x00401750,386,FlightApp::ExitInstance,game,reconstructed,61.67,src/flight/FlightApp.cpp:394,vtable slot 28
-0x004018e0,1400,FlightApp::InitInstance,game,reconstructed,41.56,src/flight/FlightApp.cpp:442,vtable slot 22
-0x00401e60,215,FlightApp::Run,game,matching,100.00,src/flight/FlightApp.cpp:545,vtable slot 23
-0x00401f50,371,ShowMessageBox,game,reconstructed,75.52,src/flight/FlightApp.cpp:564,localized alert box (IDS_ALERT_GDIPLUS); host callback slot 0x10
-0x004020d0,326,ApplyPlatformOverride,game,identified,0.00,,reads config entry 0x1e and compares it with Steam/GFWL; result unused
-0x00402220,1304,RegisterModules,,matching,100.00,src/flight/FlightApp.cpp:617,
+0x00401530,6,FlightApp::GetMessageMap,game,matching,100.00,src/flight/FlightApp.cpp:252,returns 0x0100d5f0; vtable slot 12
+0x00401540,100,FlightApp::FlightApp,game,reconstructed,72.00,src/flight/FlightApp.cpp:413,"specialized by LTCG for theApp: this is the constant &theApp, returns it"
+0x004015b0,38,FlightApp::`scalar deleting destructor',game,reconstructed,62.50,src/flight/FlightApp.cpp:426,vtable slot 1; frees with _aligned_free
+0x004015e0,360,FlightApp::~FlightApp,game,reconstructed,75.00,src/flight/FlightApp.cpp:430,"LTCG custom convention: this in EDI; closes event at +0xb8, cleanup of +0xbc uses GetCommandLineW"
+0x00401750,386,FlightApp::ExitInstance,game,reconstructed,61.67,src/flight/FlightApp.cpp:455,vtable slot 28
+0x004018e0,1400,FlightApp::InitInstance,game,reconstructed,41.56,src/flight/FlightApp.cpp:503,vtable slot 22
+0x00401e60,215,FlightApp::Run,game,matching,100.00,src/flight/FlightApp.cpp:606,vtable slot 23
+0x00401f50,371,ShowMessageBox,game,reconstructed,75.52,src/flight/FlightApp.cpp:625,localized alert box (IDS_ALERT_GDIPLUS); host callback slot 0x10
+0x004020d0,326,ApplyPlatformOverride,game,reconstructed,43.21,src/flight/FlightApp.cpp:672,reads config entry 0x1e and compares it with Steam/GFWL; result unused
+0x00402220,1304,RegisterModules,,matching,100.00,src/flight/FlightApp.cpp:712,
 0x00402740,35,,game,identified,,,GetService<T> out-of-line instantiation (ppv in EDX)
 0x00402770,35,,game,identified,,,GetService<T> out-of-line instantiation (ppv in EDX)
 0x004027a0,35,,game,identified,,,GetService<T> out-of-line instantiation (ppv in EDX)
@@ -744,7 +744,7 @@ va,size,name,origin,status,match,source,note
 0x0043fc70,253,,,unknown,,,
 0x0043fd70,329,,,unknown,,,
 0x0043fec0,188,,,unknown,,,
-0x0043ff80,95,,,unknown,,,
+0x0043ff80,95,std::vector<TraceEvent>::push_back,stl,library,,,"VS2010 push_back for 8-byte elements, shared via ICF; this in EDI, value in EAX"
 0x0043ffe0,197,,,unknown,,,
 0x004400b0,138,,,unknown,,,
 0x00440140,171,,,unknown,,,
@@ -1002,7 +1002,7 @@ va,size,name,origin,status,match,source,note
 0x0044fac0,95,,,unknown,,,
 0x0044fb20,21,,,unknown,,,
 0x0044fb40,13,,,unknown,,,
-0x0044fb50,1029,,,unknown,,,
+0x0044fb50,1029,EtwProvider::EtwProvider,game,identified,0.00,,0x2c8-byte object
 0x0044ff60,38,,,unknown,,,
 0x0044ff90,319,,,unknown,,,
 0x004500d0,182,,,unknown,,,
@@ -3084,7 +3084,7 @@ va,size,name,origin,status,match,source,note
 0x004b2210,1059,,,unknown,,,
 0x004b2640,173,,,unknown,,,
 0x004b26f0,173,,,unknown,,,
-0x004b27a0,89,,,unknown,,,
+0x004b27a0,89,std::vector<TraceEvent>::_Reserve,stl,library,,,
 0x004b2800,89,,,unknown,,,
 0x004b2860,89,,,unknown,,,
 0x004b28c0,192,,,unknown,,,
@@ -59341,8 +59341,10 @@ va,size,name,origin,status,match,source,note
 0x00f64930,10,,,unknown,,,
 0x00f64960,10,,,unknown,,,
 0x00f64990,10,,,unknown,,,
-0x00f649c0,34,,,unknown,,,
-0x00f649f0,34,,,unknown,,,
+0x00f649c0,34,`dynamic initializer for 'g_startupTrace'',game,reconstructed,81.82,src/flight/FlightApp.cpp:216,"CreateLoadingTrace(L""Boot"")"
+0x00f649f0,34,`dynamic initializer for 'g_shutdownTrace'',game,reconstructed,90.91,src/flight/FlightApp.cpp:222,"CreateLoadingTrace(L""AppShutdown"")"
+0x00f64a20,,`dynamic initializer for 'g_mainWnd'',game,matching,100.00,src/flight/FlightApp.cpp:231,CWnd::CWnd + atexit
+0x00f64a40,,`dynamic initializer for 'theApp'',game,matching,100.00,src/flight/FlightApp.cpp:241,calls FlightApp::FlightApp + atexit
 0x00f64ba0,62,,,unknown,,,
 0x00f64be0,99,,,unknown,,,
 0x00f64df0,30,,,unknown,,,
@@ -59443,8 +59445,8 @@ va,size,name,origin,status,match,source,note
 0x00f75260,52,,,unknown,,,
 0x00f7a670,51,,,unknown,,,
 0x00f7ec13,18,`dynamic initializer for '_afxInitAppState'',mfc,library,,,mfcs100u.lib(appmodul.obj) ??__E_afxInitAppState@@YAXXZ
-0x00f7ee90,11,,,unknown,,,
-0x00f7eea0,13,,,unknown,,,
+0x00f7ee90,11,`dynamic atexit destructor for 'g_mainWnd'',game,reconstructed,66.67,src/flight/FlightApp.cpp:234,
+0x00f7eea0,13,`dynamic atexit destructor for 'theApp'',game,reconstructed,0.00,src/flight/FlightApp.cpp:244,calls ~FlightApp with this in EDI
 0x00f7eeb0,86,,,unknown,,,
 0x00f7ef10,26,,,unknown,,,
 0x00f7ef30,86,,,unknown,,,

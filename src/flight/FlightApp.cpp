@@ -2,14 +2,17 @@
 
 #include <afxdisp.h>
 #include <gdiplus.h>
-#include <strsafe.h>
 
 #include "../engine/ComPtr.h"
+#include "../engine/Config.h"
 #include "../engine/EtwTrace.h"
 #include "../engine/Memory.h"
 #include "../engine/Modules.h"
 #include "../engine/Services.h"
 #include "StartupServices.h"
+
+// strsafe.h deprecates CRT functions that the STL headers declare; include it last.
+#include <strsafe.h>
 
 // Version information -------------------------------------------------------
 
@@ -183,10 +186,64 @@ BOOL FileVersionInfo::GetProductName(wchar_t* buffer) const
     return FALSE;
 }
 
+// Start-up tracing ------------------------------------------------------------
+
+// Creates a trace event of the "Loading" category and remembers it in the
+// provider. The provider is created by the first event.
+// Original: Flight.exe 0x004013f0
+// FUNCTION: FLIGHT 0x004013f0
+static TraceEvent CreateLoadingTrace(const wchar_t* name)
+{
+    if (g_etwProvider == NULL) {
+        g_etwProvider = new EtwProvider;
+    }
+
+    TraceEventInfo info;
+    info.name = name;
+    info.category = L"Loading";
+    info.context = g_etwProvider->m_context;
+    info.descriptors = g_loadingTraceDescriptors;
+    if (g_etwProvider->m_createEvent == NULL) {
+        TraceEvent none = { NULL, NULL };
+        return none;
+    }
+
+    TraceEvent event = g_etwProvider->m_createEvent(info);
+    g_etwProvider->m_events.push_back(event);
+    return event;
+}
+
+// SYNTHETIC: FLIGHT 0x00f649c0
+// `dynamic initializer for 'g_startupTrace''
+
+// GLOBAL: FLIGHT 0x01485244
+TraceEvent g_startupTrace = CreateLoadingTrace(L"Boot");
+
+// SYNTHETIC: FLIGHT 0x00f649f0
+// `dynamic initializer for 'g_shutdownTrace''
+
+// GLOBAL: FLIGHT 0x0148524c
+TraceEvent g_shutdownTrace = CreateLoadingTrace(L"AppShutdown");
+
 // Application object ----------------------------------------------------------
 
-// The application object. Its constructor is inlined into the dynamic
-// initializer at 0x00401540.
+// Main window object; the engine window is attached to it in InitInstance.
+// SYNTHETIC: FLIGHT 0x00f64a20
+// `dynamic initializer for 'g_mainWnd''
+
+// SYNTHETIC: FLIGHT 0x00f7ee90
+// `dynamic atexit destructor for 'g_mainWnd''
+
+// GLOBAL: FLIGHT 0x01485258
+CWnd g_mainWnd;
+
+// The application object.
+// SYNTHETIC: FLIGHT 0x00f64a40
+// `dynamic initializer for 'theApp''
+
+// SYNTHETIC: FLIGHT 0x00f7eea0
+// `dynamic atexit destructor for 'theApp''
+
 // GLOBAL: FLIGHT 0x014852d0
 FlightApp theApp;
 
@@ -260,7 +317,6 @@ void Func_00c6d0b0();
 void Func_004a9fb0();
 
 extern const BYTE g_data_01187618[];   // referenced by AppDescriptor::unk40
-extern CWnd g_mainWnd;                 // 0x01485258
 extern ULONG_PTR g_gdiplusToken;       // 0x014807c4
 extern Gdiplus::Status g_gdiplusStatus; // 0x01187504
 extern BOOL g_restartRequested;        // 0x01481654
@@ -350,9 +406,11 @@ static HRESULT RegisterModules(IModuleRegistrar* registrar);
 
 // FlightApp ----------------------------------------------------------------
 
-// Original: Flight.exe 0x00401540 (inlined into `dynamic initializer for 'theApp'`)
 // The named event works as a single-instance marker: if another process
-// already created it, the handle is dropped.
+// already created it, the handle is dropped. LTCG specialized the original for
+// its only object: `this` is the constant &theApp and the function returns it.
+// Original: Flight.exe 0x00401540
+// FUNCTION: FLIGHT 0x00401540
 FlightApp::FlightApp()
     : CWinApp(NULL), m_hInstanceEvent(NULL), m_restartOnExit(FALSE), m_disableAutoSignIn(FALSE)
 {
@@ -365,6 +423,9 @@ FlightApp::FlightApp()
 
 // Relaunches the game with its own command line when ExitInstance requested a
 // restart.
+// SYNTHETIC: FLIGHT 0x004015b0
+// FlightApp::`scalar deleting destructor'
+
 // Original: Flight.exe 0x004015e0
 // FUNCTION: FLIGHT 0x004015e0
 FlightApp::~FlightApp()
@@ -604,7 +665,41 @@ static int ShowMessageBox(const wchar_t* textId, const wchar_t* argument, const 
     return result;
 }
 
-void ApplyPlatformOverride(); // 0x004020d0, not yet reconstructed
+// Looks up the configured distribution name ("Steam" or "GFWL"). The result
+// is not used: the original keeps only the lookup and the comparisons, the
+// assignment of the matching id is optimized away.
+// Original: Flight.exe 0x004020d0
+// FUNCTION: FLIGHT 0x004020d0
+static void ApplyPlatformOverride()
+{
+    wchar_t name[256];
+    name[0] = L'\0';
+    int key = CONFIG_DISTRIBUTION;
+    std::map<int, ConfigKey*>::iterator it = g_configKeys.find(key);
+    if (it == g_configKeys.end()) {
+        return;
+    }
+
+    const ConfigRecord& record = g_configRecords[it->second->recordIndex];
+    if (record.unk2ac == 0 || record.unk2a8 == 0 || record.valueType != 1) {
+        return;
+    }
+    if (StringCchCopyW(name, _countof(name), record.value) != S_OK) {
+        return;
+    }
+
+    static const std::pair<int, const wchar_t*> s_distributions[] = {
+        std::pair<int, const wchar_t*>(DISTRIBUTION_STEAM, L"Steam"),
+        std::pair<int, const wchar_t*>(DISTRIBUTION_GFWL, L"GFWL"),
+    };
+    int distribution = DISTRIBUTION_UNKNOWN;
+    for (UINT i = 0; i < _countof(s_distributions); ++i) {
+        if (_wcsicmp(name, s_distributions[i].second) == 0) {
+            distribution = s_distributions[i].first;
+            break;
+        }
+    }
+}
 
 struct ModuleEntry {
     const ModuleInfo* module;

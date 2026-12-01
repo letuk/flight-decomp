@@ -88,6 +88,13 @@ and are not matching targets.
 | Ghidra Function ID databases for VS2010 | Auto-label CRT/MFC/STL and third-party library functions | **Not shipped** with Ghidra (only vsOlder, vs2012+). Build them with Ghidra's FID tools from VS2010 SP1 `msvcrt.lib`, `msvcprt.lib`, `mfcs100u.lib`, and from zlib/libpng/libjpeg/Lua compiled with the compiler versions the Rich header shows (VS2005/VS2008) once those toolchains are available |
 | VS2005 and VS2008 (SP1) compilers | Rebuild the third-party static libraries that were compiled with them (Rich `Utc1400` 50727, `Utc1500` 21022/30729) to produce FID signatures or matching objects | Optional; the VS2005 RTM/SP1 media from the FSX project (`fsx-decomp/artifacts/shared/toolchain-media`) covers VS2005 |
 
+### Known toolchain defect
+
+The KB2519277 compiler update omits `VC\includemmintrin.h`, which
+`intrin.h` (and therefore `<vector>`, `<map>`) includes. The SP1 version was
+taken as a whole file from `VC10sp1-KB983509-x86.msp` on `VS2010SP1dvd1.iso`
+(`FL_ammintrin_h_x86_ln`) into `tools/vc100/include/ammintrin.h`.
+
 ## Downloads (2026-12-01)
 
 Stored in `tools/downloads/` (ignored). Unpacked with 7-Zip and `msiexec /a`

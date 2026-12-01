@@ -17,6 +17,7 @@ add_executable(FLIGHT WIN32
     src/flight/FlightApp.h
     src/flight/StartupServices.h
     src/engine/ComPtr.h
+    src/engine/Config.h
     src/engine/EtwTrace.h
     src/engine/Modules.h
     src/engine/Services.h

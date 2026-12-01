@@ -9,6 +9,10 @@ va,size,name,type,origin,source,note
 0x0100d4fc,16,SID_MainLoopClient,GUID,game,,service id of the main loop client
 0x0100d5f0,8,,AFX_MSGMAP,game,,"FlightApp message map: local static of GetThisMessageMap (no recompiled symbol); base CWinApp::GetThisMessageMap, empty entries"
 0x0100d5f8,22,s_FLIGHTMAIN,wchar_t[11],game,,"L""FLIGHTMAIN"" event name"
+0x0103ef00,12,g_loadingTraceDescriptors,TraceDescriptors,game,,pointers to EVENT_DESCRIPTORs 0x01041af0/0x01041b00/0x01041b10 (ids 0x6e-0x70)
+0x01041af0,16,,EVENT_DESCRIPTOR,game,,"id 0x6e, channel 0x11, level 2, keyword 0x4000000000000004"
+0x01041b00,16,,EVENT_DESCRIPTOR,game,,"id 0x6f, channel 0x11, level 2, keyword 0x4000000000000004"
+0x01041b10,16,,EVENT_DESCRIPTOR,game,,"id 0x70, channel 0x11, level 2, keyword 0x4000000000000004"
 0x01160a00,4,__security_cookie,uintptr_t,crt,,
 0x01187504,4,g_gdiplusStatus,Gdiplus::Status,game,,
 0x01187618,,g_data_01187618,,game,,"AppDescriptor::unk40; starts with 0x19, L""DISABL..."""
@@ -90,13 +94,17 @@ va,size,name,type,origin,source,note
 0x01484580,4,g_memFlags,unsigned,game,,bit 1: allocation failure returns NULL
 0x014850ec,4,g_unk014850ec,BOOL,game,,
 0x01485198,4,g_unk01485198,BOOL,game,,
-0x01485244,4,g_startupTrace,object*,game,,"ETW start-up trace object, vtbl[0]=begin, vtbl[1]=end"
-0x0148524c,8,g_shutdownTrace,TraceEvent,game,,
-0x01485258,,g_mainWnd,CWnd,game,,engine window attached in InitInstance
-0x014852d0,0xc4,theApp,FlightApp,game,src/flight/FlightApp.cpp:190,constructed at 0x00401540
+0x01485244,4,g_startupTrace,object*,game,src/flight/FlightApp.cpp:219,"ETW start-up trace object, vtbl[0]=begin, vtbl[1]=end"
+0x0148524c,8,g_shutdownTrace,TraceEvent,game,src/flight/FlightApp.cpp:225,
+0x01485258,,g_mainWnd,CWnd,game,src/flight/FlightApp.cpp:237,engine window attached in InitInstance
+0x014852d0,0xc4,theApp,FlightApp,game,src/flight/FlightApp.cpp:247,constructed at 0x00401540
 0x014852f0,4,theApp.m_pMainWnd,CWnd*,mfc,,CWinThread+0x20
 0x01485388,4,theApp.m_hInstanceEvent,HANDLE,game,,FlightApp+0xb8; named event FLIGHTMAIN
 0x0148538c,4,theApp.m_unkBC,void*,game,,"FlightApp+0xbc; zeroed in ctor, released in dtor"
 0x01485390,4,theApp.m_unkC0,void*,game,,FlightApp+0xc0; zeroed in ctor
 0x01485c30,4,g_localizedStrings,ILocalizedStrings*,game,,
 0x01487360,4,g_serviceRegistry,interface*,game,,"QueryService-like vtbl+0x20(guid, guid, void**)"
+0x01489620,16,g_configRecords,std::vector<ConfigRecord>,game,,0x2b0-byte records
+0x01489630,12,g_configKeys,"std::map<int, ConfigKey*>",game,,configuration ids -> record index
+0x014938d8,16,,"std::pair<int, const wchar_t*>[2]",game,,"ApplyPlatformOverride::s_distributions {0x82, Steam}, {0x81, GFWL}"
+0x014964b8,4,,int,game,,guard bits of function-local statics

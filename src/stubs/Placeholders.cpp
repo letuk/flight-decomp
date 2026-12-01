@@ -8,6 +8,7 @@
 #include <gdiplus.h>
 #include <evntprov.h>
 
+#include "../engine/Config.h"
 #include "../engine/EtwTrace.h"
 #include "../engine/Memory.h"
 #include "../engine/Modules.h"
@@ -24,14 +25,18 @@ void Mem_Init() {}
 // Services, tracing, platform
 IServiceRegistry* g_serviceRegistry = NULL;   // 0x01487360
 EtwProvider* g_etwProvider = NULL;            // 0x014938e8
+EtwProvider::EtwProvider() : m_enableInfo(NULL), m_createEvent(NULL) {} // 0x0044fb50
 EtwProvider::~EtwProvider() {}
+extern const TraceDescriptors g_loadingTraceDescriptors = { NULL, NULL, NULL }; // 0x0103ef00
 BOOL EtwProvider::IsEnabled(const EVENT_DESCRIPTOR*) const { return FALSE; } // 0x00450210
-TraceEvent g_startupTrace = { NULL, NULL };   // 0x01485244
-TraceEvent g_shutdownTrace = { NULL, NULL };  // 0x0148524c
 int g_platform = 0;                           // 0x01480824
 void DetectPlatform() {}                      // 0x0046e940
 extern "C" const GUID SID_MainLoopClient =    // 0x0100d4fc
     { 0x04d8c0d1, 0xe115, 0xc6d5, { 0xc7, 0xf2, 0xc3, 0x94, 0x8b, 0xa5, 0x58, 0xf0 } };
+
+// Configuration store (0x01489630, 0x01489620)
+std::map<int, ConfigKey*> g_configKeys;
+std::vector<ConfigRecord> g_configRecords;
 
 // FlightApp collaborators
 struct AppDescriptor;
@@ -52,10 +57,8 @@ void Func_00c6d050() {}
 void Func_00c6d070() {}
 void Func_00c6d0b0() {}
 void Func_004a9fb0() {}
-void ApplyPlatformOverride() {}   // 0x004020d0 (same original file, not yet reconstructed)
 
 extern const BYTE g_data_01187618[] = { 0 };
-CWnd g_mainWnd;                           // 0x01485258
 ULONG_PTR g_gdiplusToken = 0;             // 0x014807c4
 Gdiplus::Status g_gdiplusStatus = Gdiplus::Ok; // 0x01187504
 BOOL g_restartRequested = FALSE;          // 0x01481654

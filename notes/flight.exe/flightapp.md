@@ -173,3 +173,46 @@ Findings from this round:
 * `EtwProvider::IsEnabled` is a placeholder with a standard `__thiscall`; the
   original passes provider and descriptor in EAX/EDX (LTCG custom
   convention), which changes the register allocation of the whole prologue.
+
+## Round 2: remaining pieces of FlightApp.cpp (2026-12-01)
+
+* **0x004013f0 is `CreateLoadingTrace(name)`**, not an ETW write. It creates the
+  0x2c8-byte `EtwProvider` on first use, calls the provider's function pointer
+  at +0x3c with a `TraceEventInfo` passed by value (name, category "Loading",
+  `&provider->m_context`, the descriptors at 0x0103ef00) and appends the
+  returned `TraceEvent` to the provider's `std::vector<TraceEvent>` at +0x258
+  (`push_back` = 0x0043ff80, `_Reserve` = 0x004b27a0). It returns the 8-byte
+  event in EDX:EAX.
+* **The globals of this file** and their dynamic initializers, in definition
+  order: `g_startupTrace = CreateLoadingTrace(L"Boot")` (0x00f649c0),
+  `g_shutdownTrace = CreateLoadingTrace(L"AppShutdown")` (0x00f649f0),
+  `CWnd g_mainWnd` (0x00f64a20, atexit destructor 0x00f7ee90) and
+  `FlightApp theApp` (0x00f64a40, atexit destructor 0x00f7eea0).
+* **0x00401540 is `FlightApp::FlightApp`**, specialized by LTCG for its only
+  object (`this` = `&theApp`, returns it). The earlier note that it was the
+  dynamic initializer is superseded.
+* **0x004020d0 `ApplyPlatformOverride`** reads config id 0x1e from the
+  `std::map<int, ConfigKey*>` at 0x01489630, takes the 0x2b0-byte record from
+  the `std::vector<ConfigRecord>` at 0x01489620 and compares its string value
+  with a function-local static table of `std::pair<int, const wchar_t*>`
+  ({0x82, "Steam"}, {0x81, "GFWL"}; dynamic initialization with guard bit at
+  0x014964b8). The matching id is never used, so the compiler drops the
+  assignment. The buffer is only terminated (`name[0] = 0`), not cleared.
+* **PGO is ruled out**: functions with several body ranges are contiguous
+  blocks separated by alignment padding, not hot/cold splits.
+
+| Function | Similarity |
+|---|---|
+| `GetMessageMap`, `Run`, `RegisterModules`, `theApp` and `g_mainWnd` initializers | 100% |
+| `FlightApp::scalar deleting destructor` | 100% effective |
+| `g_shutdownTrace` / `g_startupTrace` initializers | 91% / 82% |
+| `ShowMessageBox`, `~FlightApp`, `FlightApp::FlightApp` | 76% / 75% / 72% |
+| `ExitInstance` | 62% |
+| `ApplyPlatformOverride`, `InitInstance` | 43% / 42% |
+| `CreateLoadingTrace` | 30% (allocator and `push_back` inlined) |
+
+Every remaining gap traced so far comes from whole-program LTCG decisions:
+functions with many callers in the full program (`Mem_AllocZeroed`,
+`vector::push_back`, `map::find`, `StringCchCatW`) stay out of line and get
+register conventions there, while our partial build inlines them or uses
+standard conventions.
