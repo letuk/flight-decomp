@@ -1,0 +1,106 @@
+# FlightApp and application startup
+
+Findings for `FlightApp` (the `CWinApp`-derived application object) and the
+start of `FlightApp::InitInstance`. Addresses refer to Flight.exe 1.1.1.30063.
+Names are reconstructions.
+
+## FlightApp::InitInstance (0x004018e0, 1400 bytes)
+
+Control flow, in order:
+
+1. If the trace object at `0x01485244` is set and `McGenEventEnabled`
+   (`0x00450210`) accepts the event descriptor, call its first virtual method
+   (start-up begin event). `0x00450210` is the level/keyword filter generated
+   by `mc.exe` for ETW providers, which matches the `WEVT_TEMPLATE` resource.
+2. `AfxEnableControlContainer(NULL)`, `AfxOleInit()`.
+3. Fill the **engine start-up parameters** (see below). Version data comes from
+   a stack `FileVersionInfo`:
+   `LoadFromCurrentModule` (0x004012a0), `GetVersion` (0x00401110),
+   `GetFileVersionString` (0x00401190), `GetProductName` (0x00401330),
+   then the inlined destructor (`_aligned_free`).
+4. Call the engine initialization `0x006f4180` with the parameter block.
+   On failure, return.
+5. Trace end event (second virtual method of the trace object).
+6. Query services from the service registry at `0x01487360` through its
+   virtual method `+0x20` (`QueryService(REFGUID, REFIID, void**)`-like, GUID
+   pairs at 0x0100d480, 0x0100d4d0, 0x0100d450, 0x0100d430). Results are
+   COM-style interfaces released through vtable `+0x08`; the stack frame keeps
+   them in smart pointers with EH states 0-3.
+7. Attach the engine window to the MFC main window object:
+   `theApp.m_pMainWnd` (`0x014852f0`, `CWinThread+0x20`) is set to the global
+   `CWnd` at `0x01485258`, then `CWnd::Attach(hwnd)`; the HWND comes from
+   `window->vtbl[0x24]()->vtbl[0]()`.
+8. `GdiplusStartup(&token 0x014807c4, &input{1,0,0,0}, NULL)`, status stored at
+   `0x01187504`. On failure: `0x00401f50(L"IDS_ALERT_GDIPLUS", ...)` (localized
+   alert box, 0x59d9 = flags/ids).
+9. Further services and subsystem start-up (`0x009e52e0`, `0x0071e910`,
+   `0x00ce9660`), `ShowWindow(SW_SHOWNORMAL)`, `UpdateWindow`,
+   `SetForegroundWindow`, `SetFocus`, then `0x007a61e0` (main initialization;
+   returns non-zero on success) and `0x00c6d2e0`.
+
+### Engine start-up parameter block (stack, 0x80 bytes)
+
+Passed by address to `0x006f4180`. A block of 13 host callbacks (0x34 bytes)
+is followed directly by the application descriptor (0x4c bytes).
+
+| Offset | Value | Meaning |
+|---|---|---|
+| 0x00 | `0x00402220` | callback |
+| 0x04 | `0x00c6d050` | callback |
+| 0x08 | `0x00954b80` | empty callback (ICF-folded empty function) |
+| 0x0c | `0x00401f40` | callback |
+| 0x10 | `0x00401f50` | localized alert/message box |
+| 0x14, 0x18 | `0x00954b80` | empty callbacks |
+| 0x1c | `0x00c6d030` | callback |
+| 0x20 | `0x00c6d040` | callback |
+| 0x24 | `0x00c6d070` | callback |
+| 0x28 | `0x00c6d0b0` | callback |
+| 0x2c, 0x30 | `0x004a9fb0` | callbacks |
+| 0x34 | `0x4c` | descriptor size |
+| 0x38 | `AfxGetModuleState()->m_hCurrentInstanceHandle` | instance |
+| 0x3c | `this+0x4c` | `CWinApp` member (to identify, likely `m_lpCmdLine`) |
+| 0x40 | 1 | |
+| 0x44 | `this->m_hInstanceEvent` | single-instance event |
+| 0x48, 0x4c | `L"Microsoft Flight"` | product/window titles |
+| 0x50 | `L"Flight"` | short name |
+| 0x54 | product name buffer (wchar_t[128]) | from VERSIONINFO |
+| 0x58 | `0x00464c54` | 'TLF' tag |
+| 0x5c | `L"SOFTWARE\\Microsoft\\Microsoft Flight"` | registry root |
+| 0x60 | version string buffer (wchar_t[32]) | "major.minor.build.revision" |
+| 0x64-0x70 | major, minor, build, revision | `VS_FIXEDFILEINFO` file version |
+| 0x74 | `0x01187618` | pointer to a static table |
+| 0x78 | 2 | |
+| 0x7c | 0 | |
+
+## FileVersionInfo (0x0c bytes)
+
+`{ void* data; LANGANDCODEPAGE* translations; UINT translationCount; }`,
+reconstructed in `src/flight/FileVersionInfo.cpp`. The data block comes from
+the engine allocator `Mem_AllocZeroed` (0x00401010) and is released with
+`_aligned_free`. `GetFileVersion` (0x00401090) and `GetVersion` (0x00401110)
+read the same `VS_FIXEDFILEINFO` fields but are separate bodies in the binary.
+
+## strsafe
+
+`StringCchPrintfW` (0x00402890) and `StringCopyWorkerW` (0x00997fb0) are
+out-of-line copies of the `strsafe.h` inline functions (Windows SDK 7.x
+signatures: `StringCopyWorkerW(dest, cch, NULL, src, STRSAFE_MAX_LENGTH)`).
+LTCG passes `cchDest` in ECX (`StringCchPrintfW`) and `cchDest`/`pszDest` in
+EAX/ECX (`StringCopyWorkerW`).
+
+## Matching experiments (2026-12-01)
+
+| Change | Result |
+|---|---|
+| `/O2` (implies `/Ob2`, `/Oy`) | 39% accuracy; `GetMessageMap` 100% |
+| `/O2 /Ob1` | `GetMessageMap` drops to 0% (`GetThisMessageMap` no longer inlined) → original uses `/Ob2` |
+| `/O2 /Oy-` | 49% accuracy. Original functions use EBP frames → original uses `/Oy-` |
+
+The remaining differences are register assignments of LTCG custom calling
+conventions (which register carries `this`, which arguments are pushed) and
+inlining decisions (`Mem_AllocZeroed`, `LoadFromCurrentModule`, `GetVersion`
+get inlined in our build but not in the original). LTCG derives both from the
+whole-program call graph: the number of callers and the register pressure at
+each call site. Leaf helpers with many callers will therefore only match once
+enough of their callers are reconstructed. Prefer reconstructing call trees
+top-down (complete callers together with their callees) over isolated leaves.

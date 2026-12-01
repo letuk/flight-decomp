@@ -1,23 +1,23 @@
 va,size,name,origin,status,match,source,note
 0x00401000,10,,,unknown,,,
-0x00401010,84,,,unknown,,,
+0x00401010,84,Mem_AllocZeroed,game,reconstructed,,src/engine/Memory.cpp:11,"engine allocator: _aligned_malloc(size,8) + memset 0; inits memory system on first use; 0xBAADF00D fault on failure unless g_memFlags&2"
 0x00401070,22,,,unknown,,,
-0x00401090,128,,,unknown,,,
-0x00401110,128,,,unknown,,,
-0x00401190,121,,,unknown,,,
-0x00401210,135,,,unknown,,,
-0x004012a0,134,,,unknown,,,
-0x00401330,179,,,unknown,,,
+0x00401090,128,FileVersionInfo::GetFileVersion,game,reconstructed,,src/flight/FileVersionInfo.cpp:49,VS_FIXEDFILEINFO file version; this in EDX
+0x00401110,128,FileVersionInfo::GetVersion,game,reconstructed,,src/flight/FileVersionInfo.cpp:74,"same fields as GetFileVersion, separate body"
+0x00401190,121,FileVersionInfo::GetFileVersionString,game,reconstructed,26.77,src/flight/FileVersionInfo.cpp:99,%u.%u.%u.%u into wchar_t[32]
+0x00401210,135,FileVersionInfo::Load,game,reconstructed,35.56,src/flight/FileVersionInfo.cpp:27,this in EDI
+0x004012a0,134,FileVersionInfo::LoadFromCurrentModule,game,reconstructed,,src/flight/FileVersionInfo.cpp:15,this in ECX
+0x00401330,179,FileVersionInfo::GetProductName,game,reconstructed,31.85,src/flight/FileVersionInfo.cpp:113,\StringFileInfo\%04x%04x\ProductName into wchar_t[128]
 0x004013f0,262,,,unknown,,,
 0x00401500,35,,,unknown,,,
-0x00401530,6,FlightApp::GetMessageMap,game,matching,100.00,src/flight/FlightApp.cpp:10,returns 0x0100d5f0; vtable slot 12
+0x00401530,6,FlightApp::GetMessageMap,game,matching,100.00,src/flight/FlightApp.cpp:12,returns 0x0100d5f0; vtable slot 12
 0x00401540,100,`dynamic initializer for 'theApp'',game,identified,,,"FlightApp::FlightApp inlined: CWinApp(NULL), CreateEventW(NULL,FALSE,FALSE,L""FLIGHTMAIN""), closes it on ERROR_ALREADY_EXISTS"
 0x004015b0,38,FlightApp::`scalar deleting destructor',game,identified,,,vtable slot 1; frees with _aligned_free
 0x004015e0,360,FlightApp::~FlightApp,game,identified,,,"LTCG custom convention: this in EDI; closes event at +0xb8, cleanup of +0xbc uses GetCommandLineW"
 0x00401750,386,FlightApp::ExitInstance,game,identified,,,vtable slot 28
 0x004018e0,1400,FlightApp::InitInstance,game,identified,,,vtable slot 22
 0x00401e60,215,FlightApp::Run,game,identified,,,vtable slot 23
-0x00401f50,371,,,unknown,,,
+0x00401f50,371,,game,identified,,,localized alert box (IDS_ALERT_GDIPLUS); host callback slot 0x10
 0x004020d0,326,,,unknown,,,
 0x00402220,1304,,,unknown,,,
 0x00402740,35,,,unknown,,,
@@ -29,7 +29,7 @@ va,size,name,origin,status,match,source,note
 0x00402830,10,CWinApp::SupportsApplicationRecovery,mfc,library,,,inline; slot 57; & 2
 0x00402840,10,CWinApp::SupportsRestartManager,mfc,library,,,afxwin.h inline; slot 56; m_dwRestartManagerSupportFlags(+0xac) & 1
 0x00402860,41,,,unknown,,,
-0x00402890,97,,,unknown,,,
+0x00402890,97,StringCchPrintfW,sdk,library,,,"strsafe.h inline, cchDest in ECX (LTCG)"
 0x00402900,121,,,unknown,,,
 0x00402980,49,,,unknown,,,
 0x004029c0,25,,,unknown,,,
@@ -1007,7 +1007,7 @@ va,size,name,origin,status,match,source,note
 0x0044ff90,319,,,unknown,,,
 0x004500d0,182,,,unknown,,,
 0x00450190,113,,,unknown,,,
-0x00450210,82,,,unknown,,,
+0x00450210,82,McGenEventEnabled,game,identified,,,mc.exe generated ETW level/keyword filter
 0x00450270,976,,,unknown,,,
 0x00450640,970,,,unknown,,,
 0x00450a10,140,,,unknown,,,
@@ -10720,7 +10720,7 @@ va,size,name,origin,status,match,source,note
 0x006f3f90,270,,,unknown,,,
 0x006f40a0,129,,,unknown,,,
 0x006f4130,65,,,unknown,,,
-0x006f4180,688,,,unknown,,,
+0x006f4180,688,,game,identified,,,"engine initialization, takes start-up parameter block (see notes/flight.exe/flightapp.md)"
 0x006f4430,365,,,unknown,,,
 0x006f45a0,151,,,unknown,,,
 0x006f4640,1994,,,unknown,,,
@@ -13690,7 +13690,7 @@ va,size,name,origin,status,match,source,note
 0x007a5c10,411,,,unknown,,,
 0x007a5db0,388,,,unknown,,,
 0x007a5f50,650,,,unknown,,,
-0x007a61e0,196,,,unknown,,,
+0x007a61e0,196,,game,identified,,,main initialization called at the end of InitInstance; non-zero on success
 0x007a62b0,324,,,unknown,,,
 0x007a6400,697,,,unknown,,,
 0x007a66c0,65,,,unknown,,,
@@ -21828,7 +21828,7 @@ va,size,name,origin,status,match,source,note
 0x00997d60,227,,,unknown,,,
 0x00997e50,285,,,unknown,,,
 0x00997f70,64,,,unknown,,,
-0x00997fb0,89,,,unknown,,,
+0x00997fb0,89,StringCopyWorkerW,sdk,library,,,"strsafe.h inline, cchDest EAX, pszDest ECX (LTCG)"
 0x00998010,420,,,unknown,,,
 0x009981c0,172,,,unknown,,,
 0x00998270,942,,,unknown,,,
@@ -25280,7 +25280,7 @@ va,size,name,origin,status,match,source,note
 0x00a59ad0,145,,,unknown,,,
 0x00a59b70,25,,,unknown,,,
 0x00a59b90,129,,,unknown,,,
-0x00a59c20,188,,,unknown,,,
+0x00a59c20,188,Mem_Init,game,identified,,,memory system initialization
 0x00a59ce0,147,,,unknown,,,
 0x00a59d80,35,,,unknown,,,
 0x00a59db0,83,,,unknown,,,
@@ -43103,20 +43103,22 @@ va,size,name,origin,status,match,source,note
 0x00eb0570,25,,,unknown,,,
 0x00eb0589,65,,,unknown,,,
 0x00eb0600,5,std::_Mutex::_Mutex,stl,library,,,MSVCP 10 inline; both exe exports (also std::_Init_locks::operator=) alias it
+0x00eb0605,75,pre_cpp_init,crt,library,,,msvcrt.lib(wcrtexew.obj) _pre_cpp_init
 0x00eb0650,417,__tmainCRTStartup,crt,library,,,calls _tWinMain at 0x00eb07a3
+0x00eb0821,186,pre_c_init,crt,library,,,msvcrt.lib(wcrtexew.obj) _pre_c_init
 0x00eb08db,10,wWinMainCRTStartup,crt,library,,,PE entry point (crtexe.c)
 0x00eb08e5,15,__security_check_cookie,crt,library,,,@__security_check_cookie@4
-0x00eb08f4,50,,,unknown,,,
-0x00eb0952,75,,,unknown,,,
+0x00eb08f4,50,__ArrayUnwind,crt,library,,,msvcrt.lib(ehvecdtr.obj) ?__ArrayUnwind@@YGXPAXIHP6EX0@Z@Z
+0x00eb0952,75,`eh vector destructor iterator',crt,library,,,msvcrt.lib(ehvecdtr.obj) ??_M@YGXPAXIHP6EX0@Z@Z
 0x00eb099d,24,,,unknown,,,
 0x00eb09b6,6,,,unknown,,,thunk
-0x00eb09bc,76,,,unknown,,,
-0x00eb0a0e,152,,,unknown,,,
+0x00eb09bc,76,type_info::`vector deleting destructor',crt,library,,,msvcrt.lib(ti_inst.obj) ??_Etype_info@@UAEPAXI@Z
+0x00eb0a0e,152,_onexit,crt,library,,,msvcrt.lib(atonexit.obj) __onexit
 0x00eb0aa6,9,,,unknown,,,
-0x00eb0aaf,23,,,unknown,,,
-0x00eb0ac6,77,,,unknown,,,
+0x00eb0aaf,23,atexit,crt,library,,,msvcrt.lib(atonexit.obj) _atexit
+0x00eb0ac6,77,`eh vector constructor iterator',crt,library,,,msvcrt.lib(ehvecctr.obj) ??_L@YGXPAXIHP6EX0@Z1@Z
 0x00eb0b13,24,,,unknown,,,
-0x00eb0b2b,81,,,unknown,,,
+0x00eb0b2b,81,`eh vector copy constructor iterator',crt,library,,,msvcrt.lib(ehvccctr.obj) ??__C@YGXPAX0IHP6EX00@ZP6EX0@Z@Z
 0x00eb0b7c,24,,,unknown,,,
 0x00eb0b94,6,,,unknown,,,thunk
 0x00eb0b9a,6,,,unknown,,,thunk
@@ -43149,14 +43151,16 @@ va,size,name,origin,status,match,source,note
 0x00eb0c3c,6,,,unknown,,,thunk
 0x00eb0c42,6,,,unknown,,,thunk
 0x00eb0c48,6,,,unknown,,,thunk
-0x00eb0c54,37,,,unknown,,,
-0x00eb0c79,10,,,unknown,,,
+0x00eb0c54,37,operator new,crt,library,,,msvcrt.lib(newopnt.obj) ??2@YAPAXIABUnothrow_t@std@@@Z
+0x00eb0c79,10,_catch$??2,crt,library,,,msvcrt.lib(newopnt.obj) __catch$??2@YAPAXIABUnothrow_t@std@@@Z$0
 0x00eb0c84,6,,,unknown,,,thunk
 0x00eb0c8a,6,,,unknown,,,thunk
 0x00eb0c90,6,,,unknown,,,thunk
 0x00eb0ca0,6,,,unknown,,,thunk
 0x00eb0cb0,28,,,unknown,,,
-0x00eb0ce6,117,,,unknown,,,
+0x00eb0cb9,19,_ftol2_pentium4,crt,library,,,msvcrt.lib(ftol2.obj) __ftol2_pentium4
+0x00eb0ccc,26,_ftol2_sse_excpt,crt,library,,,msvcrt.lib(ftol2.obj) __ftol2_sse_excpt
+0x00eb0ce6,117,_ftol2,crt,library,,,msvcrt.lib(ftol2.obj) __ftol2
 0x00eb0d5c,6,,,unknown,,,thunk
 0x00eb0d62,6,,,unknown,,,thunk
 0x00eb0d68,6,,,unknown,,,thunk
@@ -43164,49 +43168,52 @@ va,size,name,origin,status,match,source,note
 0x00eb0d74,6,,,unknown,,,thunk
 0x00eb0d7a,6,,,unknown,,,thunk
 0x00eb0d80,6,,,unknown,,,thunk
-0x00eb0d90,69,__SEH_prolog4,crt,library,,,
-0x00eb0dd5,20,,,unknown,,,
-0x00eb0de9,37,,,unknown,,,
+0x00eb0d90,69,__SEH_prolog4,crt,library,,,msvcrt.lib(sehprolg4.obj) __SEH_prolog4
+0x00eb0dd5,20,_SEH_epilog4,crt,library,,,msvcrt.lib(sehprolg4.obj) __SEH_epilog4
+0x00eb0de9,37,_except_handler4,crt,library,,,msvcrt.lib(chandler4gs.obj) __except_handler4
 0x00eb0e0e,6,,,unknown,,,thunk
-0x00eb0e20,52,,,unknown,,,
-0x00eb0e60,104,,,unknown,,,
+0x00eb0e20,52,_allmul,crt,library,,,msvcrt.lib(llmul.obj) __allmul
+0x00eb0e60,104,_aulldiv,crt,library,,,msvcrt.lib(ulldiv.obj) __aulldiv
 0x00eb0ec8,6,,,unknown,,,thunk
 0x00eb0ece,6,,,unknown,,,thunk
-0x00eb0eda,51,,,unknown,,,
-0x00eb0f0d,54,,,unknown,,,
-0x00eb0f43,54,,,unknown,,,
-0x00eb0f79,20,,,unknown,,,
-0x00eb0f8d,15,,,unknown,,,
+0x00eb0eda,51,_EH_prolog3,crt,library,,,msvcrt.lib(ehprolg3.obj) __EH_prolog3
+0x00eb0f0d,54,_EH_prolog3_catch,crt,library,,,msvcrt.lib(ehprolg3.obj) __EH_prolog3_catch
+0x00eb0f43,54,_EH_prolog3_GS,crt,library,,,msvcrt.lib(ehprolg3.obj) __EH_prolog3_GS
+0x00eb0f79,20,_EH_epilog3,crt,library,,,msvcrt.lib(ehprolg3.obj) __EH_epilog3
+0x00eb0f8d,15,_EH_epilog3_GS,crt,library,,,msvcrt.lib(ehprolg3.obj) __EH_epilog3_GS
 0x00eb0f9c,6,,,unknown,,,thunk
 0x00eb0fa2,6,,,unknown,,,thunk
 0x00eb0fa8,6,,,unknown,,,thunk
 0x00eb0fae,6,,,unknown,,,thunk
 0x00eb0fb4,6,,,unknown,,,thunk
 0x00eb0fba,6,,,unknown,,,thunk
-0x00eb0fc0,170,,,unknown,,,
+0x00eb0fc0,170,_alldiv,crt,library,,,msvcrt.lib(lldiv.obj) __alldiv
 0x00eb106a,6,,,unknown,,,thunk
-0x00eb1070,43,,,unknown,,,
-0x00eb10b0,31,,,unknown,,,
-0x00eb10d0,31,,,unknown,,,
+0x00eb1070,43,_chkstk,crt,library,,,msvcrt.lib(chkstk.obj) __chkstk
+0x00eb10b0,31,_allshl,crt,library,,,msvcrt.lib(llshl.obj) __allshl
+0x00eb10d0,31,_aullshr,crt,library,,,msvcrt.lib(ullshr.obj) __aullshr
 0x00eb10f0,6,,,unknown,,,thunk
 0x00eb10f6,6,,,unknown,,,thunk
+0x00eb10fc,66,__CxxUnhandledExceptionFilter,crt,library,,,msvcrt.lib(unhandld.obj) ?__CxxUnhandledExceptionFilter@@YGJPAU_EXCEPTION_POINTERS@@@Z
 0x00eb114c,6,,,unknown,,,thunk
 0x00eb1178,38,,,unknown,,,
-0x00eb11b0,53,,,unknown,,,
-0x00eb11f0,68,,,unknown,,,
-0x00eb1240,166,,,unknown,,,
+0x00eb11b0,53,_ValidateImageBase,crt,library,,,msvcrt.lib(pesect.obj) __ValidateImageBase
+0x00eb11f0,68,_FindPESection,crt,library,,,msvcrt.lib(pesect.obj) __FindPESection
+0x00eb1240,166,_IsNonwritableInCurrentImage,crt,library,,,msvcrt.lib(pesect.obj) __IsNonwritableInCurrentImage
 0x00eb12fc,6,,,unknown,,,thunk
 0x00eb1302,6,,,unknown,,,thunk
-0x00eb1333,155,__security_init_cookie,crt,library,,,
-0x00eb13ce,262,,,unknown,,,
+0x00eb1308,40,_setdefaultprecision,crt,library,,,msvcrt.lib(fp8.obj) __setdefaultprecision
+0x00eb1333,155,__security_init_cookie,crt,library,,,msvcrt.lib(gs_support.obj) ___security_init_cookie
+0x00eb13ce,262,__report_gsfailure,crt,library,,,msvcrt.lib(gs_report.obj) ___report_gsfailure
 0x00eb14da,6,,,unknown,,,thunk
 0x00eb14e0,6,,,unknown,,,thunk
 0x00eb14e6,6,,,unknown,,,thunk
+0x00eb14ec,16,__sse2_available_init,crt,library,,,msvcrt.lib(cpu_disp.obj) ___sse2_available_init
 0x00eb14fc,6,,,unknown,,,thunk
 0x00eb1508,6,,,unknown,,,thunk
 0x00eb150e,6,,,unknown,,,thunk
 0x00eb1514,11,wWinMain,mfc,library,,,"MFC 10 SP1 appmodul.obj (mfcs100u.lib), byte-identical; tail-jumps to AfxWinMain"
-0x00eb151f,29,,,unknown,,,
+0x00eb151f,29,AfxInitialize,mfc,library,,,mfcs100u.lib(appmodul.obj) ?AfxInitialize@@YGHHK@Z
 0x00eb153c,6,AfxWinMain,mfc,library,,,import thunk: jmp [0x00f89f6c]
 0x00eb1542,6,,,unknown,,,thunk
 0x00eb1548,15,,,unknown,,,
@@ -43921,16 +43928,16 @@ va,size,name,origin,status,match,source,note
 0x00f0a38c,6,,,unknown,,,thunk
 0x00f0a392,6,,,unknown,,,thunk
 0x00f0a398,6,,,unknown,,,thunk
-0x00f0a3a0,22,,,unknown,,,
+0x00f0a3a0,22,_alloca_probe_16,crt,library,,,msvcrt.lib(alloca16.obj) __alloca_probe_16
 0x00f0a3b6,22,,,unknown,,,
 0x00f0a3cc,6,,,unknown,,,thunk
 0x00f0a3d2,6,,,unknown,,,thunk
-0x00f0a3e0,149,,,unknown,,,
+0x00f0a3e0,149,_aulldvrm,crt,library,,,msvcrt.lib(ulldvrm.obj) __aulldvrm
 0x00f0a476,6,,,unknown,,,thunk
 0x00f0a47c,6,,,unknown,,,thunk
-0x00f0a490,117,,,unknown,,,
+0x00f0a490,117,_aullrem,crt,library,,,msvcrt.lib(ullrem.obj) __aullrem
 0x00f0a506,6,,,unknown,,,thunk
-0x00f0a510,178,,,unknown,,,
+0x00f0a510,178,_allrem,crt,library,,,msvcrt.lib(llrem.obj) __allrem
 0x00f0a5c2,6,,,unknown,,,thunk
 0x00f0a5c8,6,,,unknown,,,thunk
 0x00f0a5ce,6,,,unknown,,,thunk
@@ -59434,6 +59441,7 @@ va,size,name,origin,status,match,source,note
 0x00f74b00,52,,,unknown,,,
 0x00f75260,52,,,unknown,,,
 0x00f7a670,51,,,unknown,,,
+0x00f7ec13,18,`dynamic initializer for '_afxInitAppState'',mfc,library,,,mfcs100u.lib(appmodul.obj) ??__E_afxInitAppState@@YAXXZ
 0x00f7ee90,11,,,unknown,,,
 0x00f7eea0,13,,,unknown,,,
 0x00f7eeb0,86,,,unknown,,,

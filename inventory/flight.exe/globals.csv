@@ -4,7 +4,15 @@ va,size,name,type,origin,source,note
 0x0100d5f0,8,FlightApp::messageMap,AFX_MSGMAP,game,,"base CWinApp::GetThisMessageMap, empty entries"
 0x0100d5f8,22,s_FLIGHTMAIN,wchar_t[11],game,,"L""FLIGHTMAIN"" event name"
 0x01160a00,4,__security_cookie,uintptr_t,crt,,
-0x014852d0,0xc4,theApp,FlightApp,game,src/flight/FlightApp.cpp:5,constructed at 0x00401540
+0x01187504,4,g_gdiplusStatus,Gdiplus::Status,game,,
+0x014807c4,4,g_gdiplusToken,ULONG_PTR,game,,GdiplusStartup token
+0x0148425c,4,g_memSystem,void*,game,,non-NULL once Mem_Init ran
+0x01484580,4,g_memFlags,unsigned,game,,bit 1: allocation failure returns NULL
+0x01485244,4,g_startupTrace,object*,game,,"ETW start-up trace object, vtbl[0]=begin, vtbl[1]=end"
+0x01485258,,g_mainWnd,CWnd,game,,engine window attached in InitInstance
+0x014852d0,0xc4,theApp,FlightApp,game,src/flight/FlightApp.cpp:7,constructed at 0x00401540
+0x014852f0,4,theApp.m_pMainWnd,CWnd*,mfc,,CWinThread+0x20
 0x01485388,4,theApp.m_hInstanceEvent,HANDLE,game,,FlightApp+0xb8; named event FLIGHTMAIN
 0x0148538c,4,theApp.m_unkBC,void*,game,,"FlightApp+0xbc; zeroed in ctor, released in dtor"
 0x01485390,4,theApp.m_unkC0,void*,game,,FlightApp+0xc0; zeroed in ctor
+0x01487360,4,g_serviceRegistry,interface*,game,,"QueryService-like vtbl+0x20(guid, guid, void**)"

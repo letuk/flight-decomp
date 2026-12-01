@@ -133,5 +133,8 @@ Open build questions:
 
 * `_WIN32_WINNT` / `WINVER` used by the original (the header defaults to the
   SDK maximum and prints a warning). The PE header requests OS 5.1 (XP).
-* Exact `/O` and `/arch` switches, and which objects were built without `/GL`
-  (Rich: 542 `Utc1600_CPP` objects without LTCG).
+* `/arch` and floating-point switches, and which objects were built without
+  `/GL` (Rich: 542 `Utc1600_CPP` objects without LTCG).
+
+Confirmed by matching experiments: `/O2` with `/Ob2` (auto-inlining) and
+`/Oy-` (frame pointers kept), see `notes/flight.exe/flightapp.md`.

@@ -36,6 +36,11 @@ a status.
 # after (re)running Ghidra auto-analysis: add new functions, refresh sizes
 .venv/Scripts/python -I scripts/inventory.py seed artifacts/flight.exe/functions.csv
 
+# name statically linked library functions (exact library from the toolchain)
+.venv/Scripts/python -I scripts/libmatch.py "original/Microsoft Flight/Flight.exe" \
+    tools/vc100/lib/msvcrt.lib --origin crt --min-size 6 --all -o artifacts/flight.exe/libmatch/msvcrt.csv
+.venv/Scripts/python -I scripts/inventory.py merge artifacts/flight.exe/libmatch/msvcrt.csv
+
 # after a build: write build/report.json, then take markers and match results over
 cd build && ../.venv/Scripts/reccmp-reccmp --target FLIGHT --json report.json --json-diet --html report.html && cd ..
 .venv/Scripts/python -I scripts/inventory.py sync

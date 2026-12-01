@@ -18,6 +18,7 @@ Column ownership:
 Commands:
   seed   <ghidra-functions.csv>   add every function from a Ghidra export
   sync   [--reccmp report.json]   apply source markers and reccmp results
+  merge  <tool.csv> [--status S]   merge va,size,name,origin,note rows (e.g. libmatch)
   report [-o summary.md]          print/write a Markdown summary
 
 Common options: --module flight.exe --target FLIGHT --src src
@@ -174,6 +175,31 @@ def cmd_sync(args):
     print(f"applied {seen} source markers")
 
 
+def cmd_merge(args):
+    """Merge a CSV (va,size,name,origin,note) from an analysis tool into functions.csv.
+
+    Only empty fields are filled; the status is raised to --status (default
+    library). Rows whose note marks them as one of several identical bodies are
+    skipped unless --keep-ambiguous is given.
+    """
+    rows = load(args.module, "functions")
+    merged = skipped = 0
+    with open(args.csv, newline="", encoding="utf-8") as f:
+        for m in csv.DictReader(f):
+            if "identical]" in m.get("note", "") and not args.keep_ambiguous:
+                skipped += 1
+                continue
+            va = norm_va(m["va"])
+            row = rows.setdefault(va, new_row("functions", va))
+            for k in ("size", "name", "origin", "note"):
+                if not row[k] and m.get(k):
+                    row[k] = m[k]
+            raise_status(row, args.status)
+            merged += 1
+    save(args.module, "functions", rows)
+    print(f"merged {merged} rows, skipped {skipped} ambiguous")
+
+
 def cmd_report(args):
     fns = load(args.module, "functions")
     gls = load(args.module, "globals")
@@ -217,10 +243,14 @@ def main():
     p.add_argument("ghidra_csv")
     p = sub.add_parser("sync")
     p.add_argument("--reccmp")
+    p = sub.add_parser("merge")
+    p.add_argument("csv")
+    p.add_argument("--status", default="library", choices=STATUS_ORDER)
+    p.add_argument("--keep-ambiguous", action="store_true")
     p = sub.add_parser("report")
     p.add_argument("-o")
     args = ap.parse_args()
-    {"seed": cmd_seed, "sync": cmd_sync, "report": cmd_report}[args.cmd](args)
+    {"seed": cmd_seed, "sync": cmd_sync, "merge": cmd_merge, "report": cmd_report}[args.cmd](args)
 
 
 if __name__ == "__main__":

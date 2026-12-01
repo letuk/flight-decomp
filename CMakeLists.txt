@@ -12,20 +12,32 @@ include("${CMAKE_CURRENT_SOURCE_DIR}/cmake/reccmp.cmake")
 
 # Unicode MFC application using the shared MFC/CRT DLLs (mfc100u.dll, msvcr100.dll).
 add_executable(FLIGHT WIN32
+    src/engine/Memory.cpp
+    src/engine/Memory.h
+    src/flight/FileVersionInfo.cpp
+    src/flight/FileVersionInfo.h
     src/flight/FlightApp.cpp
     src/flight/FlightApp.h
+    src/stubs/Placeholders.cpp
 )
 target_compile_definitions(FLIGHT PRIVATE UNICODE _UNICODE _AFXDLL WIN32 _WINDOWS NDEBUG)
 
 if(MSVC)
     # Flags inferred from the original image (see notes/flight.exe/overview.md).
     # /GL + /LTCG are confirmed (Rich Utc1600_LTCG_CPP, EDI-based custom calling
-    # conventions). Exact optimization switches are still to be confirmed.
-    target_compile_options(FLIGHT PRIVATE /O2 /GL /GS /EHsc /Zi /MD /W3)
+    # conventions). /O2 with /Ob2 and /Oy- are confirmed by matching experiments
+    # (notes/flight.exe/flightapp.md).
+    target_compile_options(FLIGHT PRIVATE /O2 /Oy- /GL /GS /EHsc /Zi /MD /W3)
     target_link_options(FLIGHT PRIVATE
         /LTCG /DEBUG /LARGEADDRESSAWARE /DYNAMICBASE /NXCOMPAT /SAFESEH
         /STACK:0x40000 /OPT:REF /OPT:ICF
         /ENTRY:wWinMainCRTStartup)
+endif()
+
+if(MSVC)
+    target_link_libraries(FLIGHT PRIVATE version)
+    # Placeholders must stay opaque to link-time code generation.
+    set_source_files_properties(src/stubs/Placeholders.cpp PROPERTIES COMPILE_OPTIONS "/GL-")
 endif()
 
 reccmp_add_target(FLIGHT ID FLIGHT)
