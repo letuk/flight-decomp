@@ -1,18 +1,102 @@
 va,size,name,type,origin,source,note
 0x00f89f6c,4,__imp_AfxWinMain,IAT,mfc,,mfc100u.dll ordinal 2089
 0x00f89f9c,4,__imp_CWinApp::CWinApp,IAT,mfc,,mfc100u.dll ordinal 890
-0x0100d5f0,8,FlightApp::messageMap,AFX_MSGMAP,game,,"base CWinApp::GetThisMessageMap, empty entries"
+0x0100d430,16,__GUID_2ed63761_f6a8_4108_8f3b_92de08ef8ba4,GUID,game,,__uuidof(IOnlineService)
+0x0100d450,16,__GUID_31c031e7_5f60_4a62_88ba_77c803cd40f6,GUID,game,,__uuidof(IGameStateService)
+0x0100d480,16,__GUID_94f94cb4_6aad_1da6_cec5_9a66ade1f062,GUID,game,,__uuidof(IMainWindowHost)
+0x0100d4c0,16,__GUID_ff029243_e8ed_3f91_fa16_5545516dde27,GUID,game,,__uuidof(IMainLoopClient)
+0x0100d4d0,16,__GUID_14efc064_6e06_4f8f_bb88_d21327005b43,GUID,game,,__uuidof(IStartupGate)
+0x0100d4fc,16,SID_MainLoopClient,GUID,game,,service id of the main loop client
+0x0100d5f0,8,,AFX_MSGMAP,game,,"FlightApp message map: local static of GetThisMessageMap (no recompiled symbol); base CWinApp::GetThisMessageMap, empty entries"
 0x0100d5f8,22,s_FLIGHTMAIN,wchar_t[11],game,,"L""FLIGHTMAIN"" event name"
 0x01160a00,4,__security_cookie,uintptr_t,crt,,
 0x01187504,4,g_gdiplusStatus,Gdiplus::Status,game,,
+0x01187618,,g_data_01187618,,game,,"AppDescriptor::unk40; starts with 0x19, L""DISABL..."""
+0x01187ba8,,g_moduleInfo_01187ba8,ModuleInfo,game,,engine module description registered by RegisterModules
+0x01187c44,,g_moduleInfo_01187c44,ModuleInfo,game,,engine module description registered by RegisterModules
+0x01187c78,,g_moduleInfo_01187c78,ModuleInfo,game,,engine module description registered by RegisterModules
+0x01187d68,,g_moduleInfo_01187d68,ModuleInfo,game,,engine module description registered by RegisterModules
+0x01187ef8,,g_moduleInfo_01187ef8,ModuleInfo,game,,engine module description registered by RegisterModules
+0x01187f14,,g_moduleInfo_01187f14,ModuleInfo,game,,engine module description registered by RegisterModules
+0x01187f30,,g_moduleInfo_01187f30,ModuleInfo,game,,engine module description registered by RegisterModules
+0x01187f78,,g_moduleInfo_01187f78,ModuleInfo,game,,engine module description registered by RegisterModules
+0x01187f9c,,g_moduleInfo_01187f9c,ModuleInfo,game,,engine module description registered by RegisterModules
+0x01187fc8,,g_moduleInfo_01187fc8,ModuleInfo,game,,engine module description registered by RegisterModules
+0x01187ff4,,g_moduleInfo_01187ff4,ModuleInfo,game,,engine module description registered by RegisterModules
+0x01188010,,g_moduleInfo_01188010,ModuleInfo,game,,engine module description registered by RegisterModules
+0x0118803c,,g_moduleInfo_0118803c,ModuleInfo,game,,engine module description registered by RegisterModules
+0x01188068,,g_moduleInfo_01188068,ModuleInfo,game,,engine module description registered by RegisterModules
+0x0118808c,,g_moduleInfo_0118808c,ModuleInfo,game,,engine module description registered by RegisterModules
+0x011880a8,,g_moduleInfo_011880a8,ModuleInfo,game,,engine module description registered by RegisterModules
+0x011880d4,,g_moduleInfo_011880d4,ModuleInfo,game,,engine module description registered by RegisterModules
+0x01188100,,g_moduleInfo_01188100,ModuleInfo,game,,engine module description registered by RegisterModules
+0x0118812c,,g_moduleInfo_0118812c,ModuleInfo,game,,engine module description registered by RegisterModules
+0x0118817c,,g_moduleInfo_0118817c,ModuleInfo,game,,engine module description registered by RegisterModules
+0x011881a0,,g_moduleInfo_011881a0,ModuleInfo,game,,engine module description registered by RegisterModules
+0x01188248,,g_moduleInfo_01188248,ModuleInfo,game,,engine module description registered by RegisterModules
+0x01188264,,g_moduleInfo_01188264,ModuleInfo,game,,engine module description registered by RegisterModules
+0x01188298,,g_moduleInfo_01188298,ModuleInfo,game,,engine module description registered by RegisterModules
+0x01188454,,g_moduleInfo_01188454,ModuleInfo,game,,engine module description registered by RegisterModules
+0x01188490,,g_moduleInfo_01188490,ModuleInfo,game,,engine module description registered by RegisterModules
+0x011886b8,,g_moduleInfo_011886b8,ModuleInfo,game,,engine module description registered by RegisterModules
+0x01188bdc,,g_moduleInfo_01188bdc,ModuleInfo,game,,engine module description registered by RegisterModules
+0x01188c6c,,g_moduleInfo_01188c6c,ModuleInfo,game,,engine module description registered by RegisterModules
+0x01188c98,,g_moduleInfo_01188c98,ModuleInfo,game,,engine module description registered by RegisterModules
+0x0118910c,,g_moduleInfo_0118910c,ModuleInfo,game,,engine module description registered by RegisterModules
+0x01189140,,g_moduleInfo_01189140,ModuleInfo,game,,engine module description registered by RegisterModules
+0x0118915c,,g_moduleInfo_0118915c,ModuleInfo,game,,engine module description registered by RegisterModules
+0x01189178,,g_moduleInfo_01189178,ModuleInfo,game,,engine module description registered by RegisterModules
+0x01189270,,g_moduleInfo_01189270,ModuleInfo,game,,engine module description registered by RegisterModules
+0x011892cc,,g_moduleInfo_011892cc,ModuleInfo,game,,engine module description registered by RegisterModules
+0x01189420,,g_moduleInfo_01189420,ModuleInfo,game,,engine module description registered by RegisterModules
+0x01189520,,g_moduleInfo_01189520,ModuleInfo,game,,engine module description registered by RegisterModules
+0x011895ec,,g_moduleInfo_011895ec,ModuleInfo,game,,engine module description registered by RegisterModules
+0x0118ac8c,,g_moduleInfo_0118ac8c,ModuleInfo,game,,engine module description registered by RegisterModules
+0x0118af40,,g_moduleInfo_0118af40,ModuleInfo,game,,engine module description registered by RegisterModules
+0x0118b2ac,,g_moduleInfo_0118b2ac,ModuleInfo,game,,engine module description registered by RegisterModules
+0x0118bf38,,g_moduleInfo_0118bf38,ModuleInfo,game,,engine module description registered by RegisterModules
+0x0118df40,,g_moduleInfo_0118df40,ModuleInfo,game,,engine module description registered by RegisterModules
+0x0118df80,,g_moduleInfo_0118df80,ModuleInfo,game,,engine module description registered by RegisterModules
+0x0118e09c,,g_moduleInfo_0118e09c,ModuleInfo,game,,engine module description registered by RegisterModules
+0x0118e148,,g_moduleInfo_0118e148,ModuleInfo,game,,engine module description registered by RegisterModules
+0x0118e5c0,,g_moduleInfo_0118e5c0,ModuleInfo,game,,engine module description registered by RegisterModules
+0x0118f35c,,g_moduleInfo_0118f35c,ModuleInfo,game,,engine module description registered by RegisterModules
+0x0118f3b8,,g_moduleInfo_0118f3b8,ModuleInfo,game,,engine module description registered by RegisterModules
+0x0118f9fc,,g_moduleInfo_0118f9fc,ModuleInfo,game,,engine module description registered by RegisterModules
+0x0118fb14,,g_moduleInfo_0118fb14,ModuleInfo,game,,engine module description registered by RegisterModules
+0x0118fba0,,g_moduleInfo_0118fba0,ModuleInfo,game,,engine module description registered by RegisterModules
+0x0118fbd0,,g_moduleInfo_0118fbd0,ModuleInfo,game,,engine module description registered by RegisterModules
+0x0118fbec,,g_moduleInfo_0118fbec,ModuleInfo,game,,engine module description registered by RegisterModules
+0x0118fc08,,g_moduleInfo_0118fc08,ModuleInfo,game,,engine module description registered by RegisterModules
+0x0118fd5c,,g_moduleInfo_0118fd5c,ModuleInfo,game,,engine module description registered by RegisterModules
+0x011905c0,,g_moduleInfo_011905c0,ModuleInfo,game,,engine module description registered by RegisterModules
+0x011918bc,,g_moduleInfo_011918bc,ModuleInfo,game,,engine module description registered by RegisterModules
+0x01191c30,,g_moduleInfo_01191c30,ModuleInfo,game,,engine module description registered by RegisterModules
+0x01191c4c,,g_moduleInfo_01191c4c,ModuleInfo,game,,engine module description registered by RegisterModules
+0x01191c70,,g_moduleInfo_01191c70,ModuleInfo,game,,engine module description registered by RegisterModules
+0x01191ee0,,g_moduleInfo_01191ee0,ModuleInfo,game,,engine module description registered by RegisterModules
+0x01191f24,,g_moduleInfo_01191f24,ModuleInfo,game,,engine module description registered by RegisterModules
+0x01192170,,g_moduleInfo_01192170,ModuleInfo,game,,engine module description registered by RegisterModules
+0x0119241c,,g_moduleInfo_0119241c,ModuleInfo,game,,engine module description registered by RegisterModules
+0x01192bcc,,g_moduleInfo_01192bcc,ModuleInfo,game,,engine module description registered by RegisterModules
+0x01192f88,,g_moduleInfo_01192f88,ModuleInfo,game,,engine module description registered by RegisterModules
 0x014807c4,4,g_gdiplusToken,ULONG_PTR,game,,GdiplusStartup token
+0x01480824,4,g_platform,int,game,,"distribution platform (0x81 GFWL, 0x82 Steam)"
+0x01481654,4,g_restartRequested,BOOL,game,,
+0x014838bc,4,g_unk014838bc,IEngineObject*,game,,
+0x01484258,4,g_memHeap,HANDLE,game,,
 0x0148425c,4,g_memSystem,void*,game,,non-NULL once Mem_Init ran
+0x01484260,4,g_memRefCount,LONG,game,,
 0x01484580,4,g_memFlags,unsigned,game,,bit 1: allocation failure returns NULL
+0x014850ec,4,g_unk014850ec,BOOL,game,,
+0x01485198,4,g_unk01485198,BOOL,game,,
 0x01485244,4,g_startupTrace,object*,game,,"ETW start-up trace object, vtbl[0]=begin, vtbl[1]=end"
+0x0148524c,8,g_shutdownTrace,TraceEvent,game,,
 0x01485258,,g_mainWnd,CWnd,game,,engine window attached in InitInstance
-0x014852d0,0xc4,theApp,FlightApp,game,src/flight/FlightApp.cpp:7,constructed at 0x00401540
+0x014852d0,0xc4,theApp,FlightApp,game,src/flight/FlightApp.cpp:190,constructed at 0x00401540
 0x014852f0,4,theApp.m_pMainWnd,CWnd*,mfc,,CWinThread+0x20
 0x01485388,4,theApp.m_hInstanceEvent,HANDLE,game,,FlightApp+0xb8; named event FLIGHTMAIN
 0x0148538c,4,theApp.m_unkBC,void*,game,,"FlightApp+0xbc; zeroed in ctor, released in dtor"
 0x01485390,4,theApp.m_unkC0,void*,game,,FlightApp+0xc0; zeroed in ctor
+0x01485c30,4,g_localizedStrings,ILocalizedStrings*,game,,
 0x01487360,4,g_serviceRegistry,interface*,game,,"QueryService-like vtbl+0x20(guid, guid, void**)"

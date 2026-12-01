@@ -104,3 +104,60 @@ whole-program call graph: the number of callers and the register pressure at
 each call site. Leaf helpers with many callers will therefore only match once
 enough of their callers are reconstructed. Prefer reconstructing call trees
 top-down (complete callers together with their callees) over isolated leaves.
+
+## The original FlightApp.cpp (0x00401000-0x00402888)
+
+The linker kept the functions of the original file together. The block
+contains, in address order:
+
+| VA | Function | Kind |
+|---|---|---|
+| 0x00401000 | `CComBSTR::~CComBSTR` | ATL inline instance |
+| 0x00401010 | `Mem_AllocZeroed` | engine header inline (out-of-line copy) |
+| 0x00401070 | `operator delete` | engine replacement of the global operator (inline) |
+| 0x00401090-0x004013d0 | `FileVersionInfo` methods | helper class local to this file |
+| 0x004013f0 | ETW "Loading" event helper | lazily creates `g_etwProvider` |
+| 0x00401500 | `vector destructor iterator` | compiler generated |
+| 0x00401530 | `FlightApp::GetMessageMap` | `BEGIN_MESSAGE_MAP` |
+| 0x00401540 | `theApp` dynamic initializer | constructor inlined |
+| 0x004015b0 / 0x004015e0 | scalar deleting destructor / destructor | relaunch with `CreateProcessW` on restart |
+| 0x00401750 | `ExitInstance` | |
+| 0x004018e0 | `InitInstance` | |
+| 0x00401e60 | `Run` | engine main loop instead of MFC's |
+| 0x00401f40 | `AfxGetCurrentMessage` import thunk | host callback slot 0x0c |
+| 0x00401f50 | `ShowMessageBox` | host callback slot 0x10 |
+| 0x004020d0 | `ApplyPlatformOverride` | config entry 0x1e vs. "Steam"/"GFWL" (not yet reconstructed) |
+| 0x00402220 | `RegisterModules` | host callback slot 0x00, 68 engine modules |
+| 0x00402740-0x004027a0 | `GetService<T>` instantiations | header template |
+| 0x004027d0 / 0x00402860 | `std::bad_alloc` constructor / deleting destructor | STL inline |
+| 0x00402810-0x00402840 | `CWinApp::Supports*` | MFC inline virtuals |
+
+`strsafe.h` functions follow the block (0x00402890 onwards).
+
+## Reconstruction status (2026-12-01)
+
+Source: `src/flight/FlightApp.cpp` with headers in `src/engine/` and
+`src/flight/StartupServices.h`. Calls and data outside the file go to
+`src/stubs/Placeholders.cpp` (compiled `/GL- /Gy-`).
+
+| Function | Similarity |
+|---|---|
+| `GetMessageMap`, `Run`, `RegisterModules` | 100% |
+| `~FlightApp` | 75% (this in EDI, StringCchCatW inlining) |
+| `ShowMessageBox` | 76% |
+| `ExitInstance` | 62% (register allocation, callee-cleaned placeholder calls) |
+| `InitInstance` | 42% |
+| `FileVersionInfo` helpers | 21-45%; `LoadFromCurrentModule`, `GetFileVersion`, `GetVersion` and `Mem_AllocZeroed` get inlined in our build |
+
+Findings from this round:
+
+* **`/arch:SSE2`**: structs are zeroed with `pxor xmm0` + `movq`, functions with
+  such locals align the stack to 8 bytes.
+* **Engine COM smart pointer**: the destructor releases and then clears the
+  pointer (`ComPtr<T>`, `src/engine/ComPtr.h`); ATL's `CComPtr` does not clear
+  it. Switching raised `Run` from 72.5% to 91.5%.
+* **`/Os` is ruled out** (accuracy dropped from 56% to 27%).
+* **Names matter for the comparison**: reccmp pairs data and call targets by
+  name. `scripts/inventory.py export-reccmp` writes
+  `inventory/flight.exe/reccmp-data.csv`, which `reccmp-project.yml` loads.
+  With it `Run` and `RegisterModules` reach 100%.

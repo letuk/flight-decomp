@@ -4,7 +4,8 @@ targets:
     source_root: src
     hash:
       sha256: 4c21642b28a960738eb311ef780ecafcaad4e9feca3c1dcf191e2d2315949282
-    data_sources: []
+    data_sources:
+      - inventory/flight.exe/reccmp-data.csv
     encoding:
     ghidra:
       ignore_types: []

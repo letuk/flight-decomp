@@ -1,2 +1,2 @@
 va,kind,name,size,origin,source,note
-0x0100d708,vtable,FlightApp::`vftable',60 slots,game,src/flight/FlightApp.h:9,CWinApp-derived; slots at 0x00d19xxx are mfc100u import thunks (inherited)
+0x0100d708,vtable,FlightApp::`vftable',60 slots,game,src/flight/FlightApp.h:8,CWinApp-derived; slots at 0x00d19xxx are mfc100u import thunks (inherited)

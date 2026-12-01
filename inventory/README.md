@@ -10,6 +10,7 @@ generated from them.
 | `functions.csv` | `va,size,name,origin,status,match,source,note` | Every function, seeded from the Ghidra export |
 | `globals.csv` | `va,size,name,type,origin,source,note` | Global variables, strings, import slots |
 | `types.csv` | `va,kind,name,size,origin,source,note` | Vtables, RTTI, message maps and other typed data with an address |
+| `reccmp-data.csv` | `address,type,name,size` | Generated reccmp data source (loaded via `reccmp-project.yml`). Do not edit |
 | `SUMMARY.md` | – | Generated overview. Do not edit |
 
 Rows are sorted by address (`0x%08x`), one item per line, UTF-8 with LF line
@@ -45,7 +46,8 @@ a status.
 cd build && ../.venv/Scripts/reccmp-reccmp --target FLIGHT --json report.json --json-diet --html report.html && cd ..
 .venv/Scripts/python -I scripts/inventory.py sync
 
-# regenerate the summary
+# regenerate the reccmp data source (names for data and call targets) and the summary
+.venv/Scripts/python -I scripts/inventory.py export-reccmp
 .venv/Scripts/python -I scripts/inventory.py report -o inventory/flight.exe/SUMMARY.md
 
 # push names and notes into the Ghidra project (Ghidra must not have it open)

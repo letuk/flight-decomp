@@ -1,34 +1,34 @@
 va,size,name,origin,status,match,source,note
-0x00401000,10,,,unknown,,,
-0x00401010,84,Mem_AllocZeroed,game,reconstructed,,src/engine/Memory.cpp:11,"engine allocator: _aligned_malloc(size,8) + memset 0; inits memory system on first use; 0xBAADF00D fault on failure unless g_memFlags&2"
-0x00401070,22,,,unknown,,,
-0x00401090,128,FileVersionInfo::GetFileVersion,game,reconstructed,,src/flight/FileVersionInfo.cpp:49,VS_FIXEDFILEINFO file version; this in EDX
-0x00401110,128,FileVersionInfo::GetVersion,game,reconstructed,,src/flight/FileVersionInfo.cpp:74,"same fields as GetFileVersion, separate body"
-0x00401190,121,FileVersionInfo::GetFileVersionString,game,reconstructed,26.77,src/flight/FileVersionInfo.cpp:99,%u.%u.%u.%u into wchar_t[32]
-0x00401210,135,FileVersionInfo::Load,game,reconstructed,35.56,src/flight/FileVersionInfo.cpp:27,this in EDI
-0x004012a0,134,FileVersionInfo::LoadFromCurrentModule,game,reconstructed,,src/flight/FileVersionInfo.cpp:15,this in ECX
-0x00401330,179,FileVersionInfo::GetProductName,game,reconstructed,31.85,src/flight/FileVersionInfo.cpp:113,\StringFileInfo\%04x%04x\ProductName into wchar_t[128]
-0x004013f0,262,,,unknown,,,
-0x00401500,35,,,unknown,,,
-0x00401530,6,FlightApp::GetMessageMap,game,matching,100.00,src/flight/FlightApp.cpp:12,returns 0x0100d5f0; vtable slot 12
-0x00401540,100,`dynamic initializer for 'theApp'',game,identified,,,"FlightApp::FlightApp inlined: CWinApp(NULL), CreateEventW(NULL,FALSE,FALSE,L""FLIGHTMAIN""), closes it on ERROR_ALREADY_EXISTS"
-0x004015b0,38,FlightApp::`scalar deleting destructor',game,identified,,,vtable slot 1; frees with _aligned_free
-0x004015e0,360,FlightApp::~FlightApp,game,identified,,,"LTCG custom convention: this in EDI; closes event at +0xb8, cleanup of +0xbc uses GetCommandLineW"
-0x00401750,386,FlightApp::ExitInstance,game,identified,,,vtable slot 28
-0x004018e0,1400,FlightApp::InitInstance,game,identified,,,vtable slot 22
-0x00401e60,215,FlightApp::Run,game,identified,,,vtable slot 23
-0x00401f50,371,,game,identified,,,localized alert box (IDS_ALERT_GDIPLUS); host callback slot 0x10
-0x004020d0,326,,,unknown,,,
-0x00402220,1304,,,unknown,,,
-0x00402740,35,,,unknown,,,
-0x00402770,35,,,unknown,,,
-0x004027a0,35,,,unknown,,,
-0x004027d0,29,,,unknown,,,
+0x00401000,10,ATL::CComBSTR::~CComBSTR,atl,library,,,ATL inline
+0x00401010,84,Mem_AllocZeroed,game,reconstructed,,src/engine/Memory.h:27,"engine allocator: _aligned_malloc(size,8) + memset 0; inits memory system on first use; 0xBAADF00D fault on failure unless g_memFlags&2"
+0x00401070,22,operator delete,game,matching,100.00,,engine replacement: if (p) _aligned_free(p)
+0x00401090,128,FileVersionInfo::GetFileVersion,game,reconstructed,,src/flight/FlightApp.cpp:69,VS_FIXEDFILEINFO file version; this in EDX
+0x00401110,128,FileVersionInfo::GetVersion,game,reconstructed,,src/flight/FlightApp.cpp:94,"same fields as GetFileVersion, separate body"
+0x00401190,121,FileVersionInfo::GetFileVersionString,game,reconstructed,21.14,src/flight/FlightApp.cpp:119,%u.%u.%u.%u into wchar_t[32]
+0x00401210,135,FileVersionInfo::Load,game,reconstructed,44.60,src/flight/FlightApp.cpp:133,this in EDI
+0x004012a0,134,FileVersionInfo::LoadFromCurrentModule,game,reconstructed,,src/flight/FlightApp.cpp:155,this in ECX
+0x00401330,179,FileVersionInfo::GetProductName,game,reconstructed,40.24,src/flight/FlightApp.cpp:167,\StringFileInfo\%04x%04x\ProductName into wchar_t[128]
+0x004013f0,262,,game,identified,,,"ETW 'Loading' event helper: creates g_etwProvider lazily (ctor 0x0044fb50), calls provider+0x3c"
+0x00401500,35,`vector destructor iterator',crt,library,,,compiler generated
+0x00401530,6,FlightApp::GetMessageMap,game,matching,100.00,src/flight/FlightApp.cpp:195,returns 0x0100d5f0; vtable slot 12
+0x00401540,100,`dynamic initializer for 'theApp'',game,identified,6.67,,"FlightApp::FlightApp inlined: CWinApp(NULL), CreateEventW(NULL,FALSE,FALSE,L""FLIGHTMAIN""), closes it on ERROR_ALREADY_EXISTS"
+0x004015b0,38,FlightApp::`scalar deleting destructor',game,identified,62.50,,vtable slot 1; frees with _aligned_free
+0x004015e0,360,FlightApp::~FlightApp,game,reconstructed,75.00,src/flight/FlightApp.cpp:369,"LTCG custom convention: this in EDI; closes event at +0xb8, cleanup of +0xbc uses GetCommandLineW"
+0x00401750,386,FlightApp::ExitInstance,game,reconstructed,61.67,src/flight/FlightApp.cpp:394,vtable slot 28
+0x004018e0,1400,FlightApp::InitInstance,game,reconstructed,41.56,src/flight/FlightApp.cpp:442,vtable slot 22
+0x00401e60,215,FlightApp::Run,game,matching,100.00,src/flight/FlightApp.cpp:545,vtable slot 23
+0x00401f50,371,ShowMessageBox,game,reconstructed,75.52,src/flight/FlightApp.cpp:564,localized alert box (IDS_ALERT_GDIPLUS); host callback slot 0x10
+0x004020d0,326,ApplyPlatformOverride,game,identified,0.00,,reads config entry 0x1e and compares it with Steam/GFWL; result unused
+0x00402220,1304,RegisterModules,,matching,100.00,src/flight/FlightApp.cpp:617,
+0x00402740,35,,game,identified,,,GetService<T> out-of-line instantiation (ppv in EDX)
+0x00402770,35,,game,identified,,,GetService<T> out-of-line instantiation (ppv in EDX)
+0x004027a0,35,,game,identified,,,GetService<T> out-of-line instantiation (ppv in EDX)
+0x004027d0,29,std::bad_alloc::bad_alloc,stl,library,,,STL inline
 0x00402810,10,CWinApp::SupportsAutosaveAtRestart,mfc,library,,,inline; slot 59; & 8
 0x00402820,10,CWinApp::SupportsAutosaveAtInterval,mfc,library,,,inline; slot 58; & 4
 0x00402830,10,CWinApp::SupportsApplicationRecovery,mfc,library,,,inline; slot 57; & 2
 0x00402840,10,CWinApp::SupportsRestartManager,mfc,library,,,afxwin.h inline; slot 56; m_dwRestartManagerSupportFlags(+0xac) & 1
-0x00402860,41,,,unknown,,,
+0x00402860,41,std::bad_alloc::`scalar deleting destructor',stl,library,,,STL inline
 0x00402890,97,StringCchPrintfW,sdk,library,,,"strsafe.h inline, cchDest in ECX (LTCG)"
 0x00402900,121,,,unknown,,,
 0x00402980,49,,,unknown,,,
@@ -1007,7 +1007,7 @@ va,size,name,origin,status,match,source,note
 0x0044ff90,319,,,unknown,,,
 0x004500d0,182,,,unknown,,,
 0x00450190,113,,,unknown,,,
-0x00450210,82,McGenEventEnabled,game,identified,,,mc.exe generated ETW level/keyword filter
+0x00450210,82,EtwProvider::IsEnabled,game,identified,0.00,,mc.exe generated ETW level/keyword filter
 0x00450270,976,,,unknown,,,
 0x00450640,970,,,unknown,,,
 0x00450a10,140,,,unknown,,,
@@ -1606,7 +1606,7 @@ va,size,name,origin,status,match,source,note
 0x0046e680,250,,,unknown,,,
 0x0046e780,103,,,unknown,,,
 0x0046e880,177,,,unknown,,,
-0x0046e940,1002,,,unknown,,,
+0x0046e940,1002,DetectPlatform,game,identified,0.72,,
 0x0046ed30,85,,,unknown,,,
 0x0046ed90,27,,,unknown,,,
 0x0046edb0,34,,,unknown,,,
@@ -2910,7 +2910,7 @@ va,size,name,origin,status,match,source,note
 0x004a9f00,51,,,unknown,,,
 0x004a9f40,51,,,unknown,,,
 0x004a9f80,23,,,unknown,,,
-0x004a9fb0,3,,,unknown,,,
+0x004a9fb0,3,Func_004a9fb0,game,identified,66.67,,
 0x004a9fc0,212,,,unknown,,,
 0x004aa0a0,255,,,unknown,,,
 0x004aa1a0,160,,,unknown,,,
@@ -10720,11 +10720,11 @@ va,size,name,origin,status,match,source,note
 0x006f3f90,270,,,unknown,,,
 0x006f40a0,129,,,unknown,,,
 0x006f4130,65,,,unknown,,,
-0x006f4180,688,,game,identified,,,"engine initialization, takes start-up parameter block (see notes/flight.exe/flightapp.md)"
+0x006f4180,688,Engine_Initialize,game,identified,0.87,,"engine initialization, takes start-up parameter block (see notes/flight.exe/flightapp.md)"
 0x006f4430,365,,,unknown,,,
 0x006f45a0,151,,,unknown,,,
 0x006f4640,1994,,,unknown,,,
-0x006f4e40,665,,,unknown,,,
+0x006f4e40,665,Engine_Shutdown,game,identified,0.97,,
 0x006f50e0,101,,,unknown,,,
 0x006f5150,260,,,unknown,,,
 0x006f5260,339,,,unknown,,,
@@ -11370,7 +11370,7 @@ va,size,name,origin,status,match,source,note
 0x0071e0b0,1163,,,unknown,,,
 0x0071e5f0,563,,,unknown,,,
 0x0071e830,220,,,unknown,,,
-0x0071e910,98,,,unknown,,,
+0x0071e910,98,Func_0071e910,game,identified,6.90,,
 0x0071e980,389,,,unknown,,,
 0x0071eb10,42,,,unknown,,,
 0x0071eb40,27,,,unknown,,,
@@ -13690,7 +13690,7 @@ va,size,name,origin,status,match,source,note
 0x007a5c10,411,,,unknown,,,
 0x007a5db0,388,,,unknown,,,
 0x007a5f50,650,,,unknown,,,
-0x007a61e0,196,,game,identified,,,main initialization called at the end of InitInstance; non-zero on success
+0x007a61e0,196,Game_Initialize,game,identified,2.63,,main initialization called at the end of InitInstance; non-zero on success
 0x007a62b0,324,,,unknown,,,
 0x007a6400,697,,,unknown,,,
 0x007a66c0,65,,,unknown,,,
@@ -23059,8 +23059,8 @@ va,size,name,origin,status,match,source,note
 0x009e51d0,60,,,unknown,,,
 0x009e5220,86,,,unknown,,,
 0x009e5280,38,,,unknown,,,
-0x009e52e0,211,,,unknown,,,
-0x009e53c0,161,,,unknown,,,
+0x009e52e0,211,Func_009e52e0,game,identified,2.38,,
+0x009e53c0,161,Func_009e53c0,game,identified,3.64,,
 0x009e5470,262,,,unknown,,,
 0x009e5580,231,,,unknown,,,
 0x009e5670,55,,,unknown,,,
@@ -25212,7 +25212,7 @@ va,size,name,origin,status,match,source,note
 0x00a55bb0,1321,,,unknown,,,
 0x00a560e0,1150,,,unknown,,,
 0x00a56570,132,,,unknown,,,
-0x00a56600,88,,,unknown,,,
+0x00a56600,88,Func_00a56600,game,identified,6.67,,
 0x00a56660,121,,,unknown,,,
 0x00a566e0,1423,,,unknown,,,
 0x00a56cb0,98,,,unknown,,,
@@ -25280,7 +25280,7 @@ va,size,name,origin,status,match,source,note
 0x00a59ad0,145,,,unknown,,,
 0x00a59b70,25,,,unknown,,,
 0x00a59b90,129,,,unknown,,,
-0x00a59c20,188,Mem_Init,game,identified,,,memory system initialization
+0x00a59c20,188,Mem_Init,game,identified,2.78,,memory system initialization
 0x00a59ce0,147,,,unknown,,,
 0x00a59d80,35,,,unknown,,,
 0x00a59db0,83,,,unknown,,,
@@ -33246,12 +33246,13 @@ va,size,name,origin,status,match,source,note
 0x00c6cf20,86,,,unknown,,,
 0x00c6cf80,18,,,unknown,,,
 0x00c6cfb0,86,,,unknown,,,
-0x00c6d030,13,,,unknown,,,
-0x00c6d050,23,,,unknown,,,
-0x00c6d070,58,,,unknown,,,
-0x00c6d0b0,38,,,unknown,,,
+0x00c6d030,13,Func_00c6d030,game,identified,28.57,,
+0x00c6d040,,Func_00c6d040,game,identified,0.00,,
+0x00c6d050,23,Func_00c6d050,game,identified,18.18,,
+0x00c6d070,58,Func_00c6d070,game,identified,9.52,,
+0x00c6d0b0,38,Func_00c6d0b0,game,identified,18.18,,
 0x00c6d0e0,493,,,unknown,,,
-0x00c6d2e0,715,,,unknown,,,
+0x00c6d2e0,715,Func_00c6d2e0,game,identified,0.97,,
 0x00c6d5c0,262,,,unknown,,,
 0x00c6d6d0,288,,,unknown,,,
 0x00c6d7f0,402,,,unknown,,,
@@ -34736,11 +34737,11 @@ va,size,name,origin,status,match,source,note
 0x00ce9100,92,,,unknown,,,
 0x00ce9160,958,,,unknown,,,
 0x00ce9520,313,,,unknown,,,
-0x00ce9660,1578,,,unknown,,,
+0x00ce9660,1578,Func_00ce9660,game,identified,0.39,,
 0x00ce9c90,292,,,unknown,,,
 0x00ce9dc0,175,,,unknown,,,
 0x00ce9e70,166,,,unknown,,,
-0x00ce9f20,575,,,unknown,,,
+0x00ce9f20,575,Func_00ce9f20,game,identified,0.99,,
 0x00cea160,528,,,unknown,,,
 0x00cea380,132,,,unknown,,,
 0x00cea410,295,,,unknown,,,
