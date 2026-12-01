@@ -1,5 +1,7 @@
 #include "FlightApp.h"
 
+#include "FileVersionInfo.h"
+
 // The application object. Its constructor is inlined into the dynamic
 // initializer at 0x00401540.
 // GLOBAL: FLIGHT 0x014852d0
@@ -37,8 +39,20 @@ FlightApp::~FlightApp()
 }
 
 // Original: Flight.exe 0x004018e0 (body not yet reconstructed)
+// Only the version-information part is reconstructed so far (see
+// notes/flight.exe/flightapp.md for the full control flow).
 BOOL FlightApp::InitInstance()
 {
+    wchar_t productName[FileVersionInfo::PRODUCT_NAME_LENGTH] = L"";
+    wchar_t versionString[FileVersionInfo::VERSION_STRING_LENGTH];
+    UINT major, minor, build, revision;
+    {
+        FileVersionInfo versionInfo;
+        versionInfo.LoadFromCurrentModule();
+        versionInfo.GetVersion(&major, &minor, &build, &revision);
+        versionInfo.GetFileVersionString(versionString);
+        versionInfo.GetProductName(productName);
+    }
     return CWinApp::InitInstance();
 }
 
