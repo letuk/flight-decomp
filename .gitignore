@@ -1,0 +1,34 @@
+# reccmp per-machine files
+reccmp-user.yml
+reccmp-build.yml
+
+# Original game files and proprietary binaries (never commit)
+/original/
+*.exe
+*.dll
+*.lib
+*.obj
+*.pdb
+*.pak
+
+# Module names also name note directories (notes/flight.exe/)
+!*.exe/
+!*.dll/
+
+# Local analysis databases and raw exports (may embed original bytes)
+/ghidra/
+/artifacts/
+
+# Local toolchains and third-party SDKs supplied by the user
+/tools/vc100/
+/tools/sdk/
+/tools/downloads/
+/tools/extract/
+
+# Unmodified upstream library sources (fetched, see notes/toolchain.md)
+/third_party/
+
+# Build output and Python environment
+/build/
+/.venv/
+__pycache__/

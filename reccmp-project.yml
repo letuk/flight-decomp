@@ -1,0 +1,19 @@
+targets:
+  FLIGHT:
+    filename: Flight.exe
+    source_root: src
+    hash:
+      sha256: 4c21642b28a960738eb311ef780ecafcaad4e9feca3c1dcf191e2d2315949282
+    data_sources: []
+    encoding:
+    ghidra:
+      ignore_types: []
+      ignore_functions: []
+      name_substitutions: []
+      allow_hash_mismatch: false
+    report:
+      ignore_functions:
+        - wWinMainCRTStartup # MSVCRT 10 startup, library code
+      ignore_variables: []
+      icon:
+    marker_aliases: {}
