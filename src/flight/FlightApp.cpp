@@ -3,13 +3,14 @@
 #include <afxdisp.h>
 #include <gdiplus.h>
 
+#include "../engine/Application.h"
 #include "../engine/ComPtr.h"
 #include "../engine/Config.h"
 #include "../engine/EtwTrace.h"
 #include "../engine/Memory.h"
 #include "../engine/Modules.h"
 #include "../engine/Services.h"
-#include "StartupServices.h"
+#include "../engine/AppServices.h"
 
 // strsafe.h deprecates CRT functions that the STL headers declare; include it last.
 #include <strsafe.h>
@@ -256,51 +257,7 @@ END_MESSAGE_MAP()
 
 // Engine start-up -----------------------------------------------------------
 
-// Application description handed to the engine (0x4c bytes).
-struct AppDescriptor {
-    DWORD size;                   // 0x00, sizeof(AppDescriptor)
-    HINSTANCE instance;           // 0x04
-    int showCommand;              // 0x08, CWinApp::m_nCmdShow
-    DWORD unk0c;                  // 0x0c, always 1
-    HANDLE instanceEvent;         // 0x10, FlightApp::m_hInstanceEvent
-    const wchar_t* productTitle;  // 0x14
-    const wchar_t* windowTitle;   // 0x18
-    const wchar_t* shortName;     // 0x1c
-    const wchar_t* productName;   // 0x20, from VERSIONINFO
-    DWORD tag;                    // 0x24
-    const wchar_t* registryKey;   // 0x28
-    const wchar_t* versionString; // 0x2c
-    UINT versionMajor;            // 0x30
-    UINT versionMinor;            // 0x34
-    UINT versionBuild;            // 0x38
-    UINT versionRevision;         // 0x3c
-    const void* unk40;            // 0x40
-    DWORD unk44;                  // 0x44, always 2
-    DWORD unk48;                  // 0x48
-};
-
-typedef void (*HostCallback)();
-
-// Functions the engine calls back into the host application (0x34 bytes).
-struct HostCallbacks {
-    HRESULT (*registerModules)(IModuleRegistrar* registrar);                       // 0x00
-    HostCallback unk04;                                                             // 0x04
-    HostCallback unk08;                                                             // 0x08
-    MSG* (AFXAPI* getCurrentMessage)();                                             // 0x0c
-    int (*showMessageBox)(const wchar_t*, const wchar_t*, const wchar_t*, UINT, DWORD); // 0x10
-    HostCallback unk14;                                                             // 0x14
-    HostCallback unk18;                                                             // 0x18
-    HostCallback unk1c;                                                             // 0x1c
-    HostCallback unk20;                                                             // 0x20
-    HostCallback unk24;                                                             // 0x24
-    HostCallback unk28;                                                             // 0x28
-    HostCallback unk2c;                                                             // 0x2c
-    HostCallback unk30;                                                             // 0x30
-};
-
 // Engine and subsystem entry points outside this file (reconstructed names).
-BOOL Engine_Initialize(const AppDescriptor* app, const HostCallbacks* callbacks); // 0x006f4180
-void Engine_Shutdown();                                                         // 0x006f4e40
 BOOL Game_Initialize();                                                         // 0x007a61e0
 void Func_009e52e0();
 void Func_009e53c0();

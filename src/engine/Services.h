@@ -4,20 +4,16 @@
 #include <windows.h>
 #include <unknwn.h>
 
-// Service registry (reconstructed name). The registry itself is a plain C++
-// interface: QueryService is a __thiscall virtual at slot 8. The services it
-// hands out are COM objects (IUnknown, __stdcall) whose own methods are
-// __thiscall C++ virtuals.
-class IServiceRegistry {
+// Service registry (reconstructed name). A COM object (IUnknown methods are
+// __stdcall) whose own methods are __thiscall C++ virtuals: Shutdown at slot 7,
+// QueryService at slot 8. The services it hands out follow the same pattern.
+class IServiceRegistry : public IUnknown {
 public:
-    virtual void Slot00() = 0;
-    virtual void Slot01() = 0;
-    virtual void Slot02() = 0;
     virtual void Slot03() = 0;
     virtual void Slot04() = 0;
     virtual void Slot05() = 0;
     virtual void Slot06() = 0;
-    virtual void Slot07() = 0;
+    virtual void Shutdown() = 0;                                                   // vtable+0x1c
     virtual HRESULT QueryService(REFGUID service, REFIID iid, void** object) = 0; // vtable+0x20
 };
 

@@ -13,7 +13,13 @@ va,size,name,type,origin,source,note
 0x01041af0,16,,EVENT_DESCRIPTOR,game,,"id 0x6e, channel 0x11, level 2, keyword 0x4000000000000004"
 0x01041b00,16,,EVENT_DESCRIPTOR,game,,"id 0x6f, channel 0x11, level 2, keyword 0x4000000000000004"
 0x01041b10,16,,EVENT_DESCRIPTOR,game,,"id 0x70, channel 0x11, level 2, keyword 0x4000000000000004"
+0x01090e7c,16,_GUID_NULL,GUID,game,,GUID_NULL; QueryInterface with it returns the implementation object
 0x01160a00,4,__security_cookie,uintptr_t,crt,,
+0x0117de00,0x200,g_applicationName,wchar_t[256],game,,
+0x0117e050,,g_pathBufferA,PathBuffer,game,,
+0x0117e098,0x20,g_pathBufferB,PathBuffer,game,,
+0x0117e0b8,0x20,g_pathBufferC,PathBuffer,game,,
+0x0117e0d8,4,g_unk0117e0d8,DWORD,game,,
 0x01187504,4,g_gdiplusStatus,Gdiplus::Status,game,,
 0x01187618,,g_data_01187618,,game,,"AppDescriptor::unk40; starts with 0x19, L""DISABL..."""
 0x01187ba8,,g_moduleInfo_01187ba8,ModuleInfo,game,,engine module description registered by RegisterModules
@@ -84,27 +90,54 @@ va,size,name,type,origin,source,note
 0x0119241c,,g_moduleInfo_0119241c,ModuleInfo,game,,engine module description registered by RegisterModules
 0x01192bcc,,g_moduleInfo_01192bcc,ModuleInfo,game,,engine module description registered by RegisterModules
 0x01192f88,,g_moduleInfo_01192f88,ModuleInfo,game,,engine module description registered by RegisterModules
+0x01401678,,g_data_01401678,,game,,
 0x014807c4,4,g_gdiplusToken,ULONG_PTR,game,,GdiplusStartup token
+0x01480818,8,g_etwRegistration,REGHANDLE,game,,
 0x01480824,4,g_platform,int,game,,"distribution platform (0x81 GFWL, 0x82 Steam)"
+0x01480c4c,4,g_appInstance,HINSTANCE,game,src/engine/Application.cpp:95,
+0x01480c50,4,g_showCommand,int,game,src/engine/Application.cpp:97,
+0x01480c54,4,g_instanceEvent,HANDLE,game,src/engine/Application.cpp:99,
+0x01480c58,4,g_comInitialized,BOOL,game,src/engine/Application.cpp:101,
+0x01480c60,0x34,g_hostCallbacks,HostCallbacks,game,src/engine/Application.cpp:103,
+0x01480c94,4,g_appTag,DWORD,game,src/engine/Application.cpp:105,
+0x01480c98,0x180,g_productTitle,DualString<128>,game,src/engine/Application.cpp:107,
+0x01480e18,0x180,g_windowTitle,DualString<128>,game,src/engine/Application.cpp:109,
+0x01480f98,0x60,g_shortName,DualString<32>,game,src/engine/Application.cpp:111,
+0x01480ff8,0x180,g_productName,DualString<128>,game,src/engine/Application.cpp:113,
+0x01481178,0x180,g_registryKey,DualString<128>,game,src/engine/Application.cpp:115,
+0x014815f8,0x48,g_versionString,DualString<24>,game,src/engine/Application.cpp:117,
+0x01481640,4,g_versionMajor,UINT,game,src/engine/Application.cpp:119,
+0x01481644,4,g_versionMinor,UINT,game,src/engine/Application.cpp:121,
+0x01481648,4,g_versionBuild,UINT,game,src/engine/Application.cpp:123,
+0x0148164c,4,g_versionRevision,UINT,game,src/engine/Application.cpp:125,
 0x01481654,4,g_restartRequested,BOOL,game,,
+0x01481944,4,g_timerPeriod,UINT,game,,timeBeginPeriod value
+0x01481948,4,g_timerEvent,UINT,game,,timeSetEvent id
+0x0148195c,4,g_shutdownHook,void (*)(),game,,
+0x01481968,4,g_shuttingDown,BOOL,game,,
+0x0148196c,4,g_shutdownHookEnabled,BOOL,game,,
 0x014838bc,4,g_unk014838bc,IEngineObject*,game,,
 0x01484258,4,g_memHeap,HANDLE,game,,
 0x0148425c,4,g_memSystem,void*,game,,non-NULL once Mem_Init ran
 0x01484260,4,g_memRefCount,LONG,game,,
+0x01484264,4,g_memInstance,HINSTANCE,game,,
 0x01484580,4,g_memFlags,unsigned,game,,bit 1: allocation failure returns NULL
 0x014850ec,4,g_unk014850ec,BOOL,game,,
 0x01485198,4,g_unk01485198,BOOL,game,,
-0x01485244,4,g_startupTrace,object*,game,src/flight/FlightApp.cpp:219,"ETW start-up trace object, vtbl[0]=begin, vtbl[1]=end"
-0x0148524c,8,g_shutdownTrace,TraceEvent,game,src/flight/FlightApp.cpp:225,
-0x01485258,,g_mainWnd,CWnd,game,src/flight/FlightApp.cpp:237,engine window attached in InitInstance
-0x014852d0,0xc4,theApp,FlightApp,game,src/flight/FlightApp.cpp:247,constructed at 0x00401540
+0x01485244,4,g_startupTrace,object*,game,src/flight/FlightApp.cpp:220,"ETW start-up trace object, vtbl[0]=begin, vtbl[1]=end"
+0x0148524c,8,g_shutdownTrace,TraceEvent,game,src/flight/FlightApp.cpp:226,
+0x01485258,,g_mainWnd,CWnd,game,src/flight/FlightApp.cpp:238,engine window attached in InitInstance
+0x014852d0,0xc4,theApp,FlightApp,game,src/flight/FlightApp.cpp:248,constructed at 0x00401540
 0x014852f0,4,theApp.m_pMainWnd,CWnd*,mfc,,CWinThread+0x20
 0x01485388,4,theApp.m_hInstanceEvent,HANDLE,game,,FlightApp+0xb8; named event FLIGHTMAIN
 0x0148538c,4,theApp.m_unkBC,void*,game,,"FlightApp+0xbc; zeroed in ctor, released in dtor"
 0x01485390,4,theApp.m_unkC0,void*,game,,FlightApp+0xc0; zeroed in ctor
+0x01485a24,4,g_unk01485a24,HANDLE,game,,
+0x01485a28,2,g_unk01485a28,WORD,game,,
 0x01485c30,4,g_localizedStrings,ILocalizedStrings*,game,,
 0x01487360,4,g_serviceRegistry,interface*,game,,"QueryService-like vtbl+0x20(guid, guid, void**)"
 0x01489620,16,g_configRecords,std::vector<ConfigRecord>,game,,0x2b0-byte records
 0x01489630,12,g_configKeys,"std::map<int, ConfigKey*>",game,,configuration ids -> record index
 0x014938d8,16,,"std::pair<int, const wchar_t*>[2]",game,,"ApplyPlatformOverride::s_distributions {0x82, Steam}, {0x81, GFWL}"
+0x014938ec,4,g_shutdownListeners,IShutdownListener*,game,,
 0x014964b8,4,,int,game,,guard bits of function-local statics

@@ -8,12 +8,13 @@
 #include <gdiplus.h>
 #include <evntprov.h>
 
+#include "../engine/Application.h"
 #include "../engine/Config.h"
 #include "../engine/EtwTrace.h"
 #include "../engine/Memory.h"
 #include "../engine/Modules.h"
 #include "../engine/Services.h"
-#include "../flight/StartupServices.h"
+#include "../engine/AppServices.h"
 
 // Memory system (0x01484258, 0x0148425c, 0x01484260, 0x01484580, 0x00a59c20)
 HANDLE g_memHeap = NULL;
@@ -39,10 +40,6 @@ std::map<int, ConfigKey*> g_configKeys;
 std::vector<ConfigRecord> g_configRecords;
 
 // FlightApp collaborators
-struct AppDescriptor;
-struct HostCallbacks;
-BOOL Engine_Initialize(const AppDescriptor*, const HostCallbacks*) { return FALSE; } // 0x006f4180
-void Engine_Shutdown() {}         // 0x006f4e40
 BOOL Game_Initialize() { return FALSE; } // 0x007a61e0
 void Func_009e52e0() {}
 void Func_009e53c0() {}
@@ -137,3 +134,35 @@ extern const ModuleInfo g_moduleInfo_01188298 = { 0 };
 extern const ModuleInfo g_moduleInfo_01188248 = { 0 };
 extern const ModuleInfo g_moduleInfo_0118fbec = { 0 };
 extern const ModuleInfo g_moduleInfo_0118fc08 = { 0 };
+
+// Application start-up/shutdown collaborators (src/engine/Application.cpp)
+void SetApplicationName(const wchar_t*) {}                 // 0x006f6960
+void Func_00a55bb0(const void*, DWORD) {}
+BOOL Application_Startup() { return FALSE; }                // 0x006f4640 (same original file)
+void Log_Write(int, DWORD, DWORD, const wchar_t*) {}        // 0x0045a840
+void Func_00c14d30() {}
+void Func_00c0e260() {}
+void Func_00c08d00() {}
+void Func_006f6d10() {}
+void Func_00722550() {}
+struct ModuleRegistration;
+void RegisterModuleInfo(const ModuleRegistration*) {}       // 0x00a5a4b0
+extern const BYTE g_data_01401678[] = { 0 };
+wchar_t g_applicationName[256];                             // 0x0117de00
+void Func_0070a1f0() {}
+struct WindowLoop;
+void WindowLoop_Stop(WindowLoop*) {}                        // 0x0071fb50
+HINSTANCE g_memInstance = NULL;                             // 0x01484264
+DWORD g_unk0117e0d8 = 0;
+UINT g_timerEvent = 0;                                      // 0x01481948
+UINT g_timerPeriod = 0;                                     // 0x01481944
+BOOL g_shuttingDown = FALSE;                                // 0x01481968
+void (*g_shutdownHook)() = NULL;                            // 0x0148195c
+BOOL g_shutdownHookEnabled = FALSE;                         // 0x0148196c
+WORD g_unk01485a28 = 0;
+HANDLE g_unk01485a24 = NULL;
+PathBuffer g_pathBufferA;                                   // 0x0117e050
+PathBuffer g_pathBufferB;                                   // 0x0117e098
+PathBuffer g_pathBufferC;                                   // 0x0117e0b8
+IShutdownListener* g_shutdownListeners = NULL;              // 0x014938ec
+REGHANDLE g_etwRegistration = 0;                            // 0x01480818

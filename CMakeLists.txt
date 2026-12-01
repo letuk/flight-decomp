@@ -12,16 +12,19 @@ include("${CMAKE_CURRENT_SOURCE_DIR}/cmake/reccmp.cmake")
 
 # Unicode MFC application using the shared MFC/CRT DLLs (mfc100u.dll, msvcr100.dll).
 add_executable(FLIGHT WIN32
-    src/engine/Memory.h
     src/flight/FlightApp.cpp
-    src/flight/FlightApp.h
-    src/flight/StartupServices.h
+    src/engine/Application.cpp
+    src/stubs/Placeholders.cpp
+    src/engine/AppServices.h
+    src/engine/Application.h
     src/engine/ComPtr.h
     src/engine/Config.h
     src/engine/EtwTrace.h
+    src/engine/Localization.h
+    src/engine/Memory.h
     src/engine/Modules.h
     src/engine/Services.h
-    src/stubs/Placeholders.cpp
+    src/flight/FlightApp.h
 )
 target_compile_definitions(FLIGHT PRIVATE UNICODE _UNICODE _AFXDLL WIN32 _WINDOWS NDEBUG)
 
@@ -38,7 +41,7 @@ if(MSVC)
 endif()
 
 if(MSVC)
-    target_link_libraries(FLIGHT PRIVATE version gdiplus)
+    target_link_libraries(FLIGHT PRIVATE version gdiplus winmm)
     # Placeholders must stay opaque to link-time code generation (/GL-) and keep distinct addresses (/Gy-: no COMDATs, so /OPT:ICF cannot fold them).
     set_source_files_properties(src/stubs/Placeholders.cpp PROPERTIES COMPILE_OPTIONS "/GL-;/Gy-")
 endif()

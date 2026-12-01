@@ -2,24 +2,24 @@ va,size,name,origin,status,match,source,note
 0x00401000,10,ATL::CComBSTR::~CComBSTR,atl,library,,,ATL inline
 0x00401010,84,Mem_AllocZeroed,game,reconstructed,,src/engine/Memory.h:27,"engine allocator: _aligned_malloc(size,8) + memset 0; inits memory system on first use; 0xBAADF00D fault on failure unless g_memFlags&2"
 0x00401070,22,operator delete,game,matching,100.00,,engine replacement: if (p) _aligned_free(p)
-0x00401090,128,FileVersionInfo::GetFileVersion,game,reconstructed,,src/flight/FlightApp.cpp:72,VS_FIXEDFILEINFO file version; this in EDX
-0x00401110,128,FileVersionInfo::GetVersion,game,reconstructed,,src/flight/FlightApp.cpp:97,"same fields as GetFileVersion, separate body"
-0x00401190,121,FileVersionInfo::GetFileVersionString,game,reconstructed,21.14,src/flight/FlightApp.cpp:122,%u.%u.%u.%u into wchar_t[32]
-0x00401210,135,FileVersionInfo::Load,game,reconstructed,44.60,src/flight/FlightApp.cpp:136,this in EDI
-0x004012a0,134,FileVersionInfo::LoadFromCurrentModule,game,reconstructed,,src/flight/FlightApp.cpp:158,this in ECX
-0x00401330,179,FileVersionInfo::GetProductName,game,reconstructed,40.24,src/flight/FlightApp.cpp:170,\StringFileInfo\%04x%04x\ProductName into wchar_t[128]
-0x004013f0,262,CreateLoadingTrace,game,reconstructed,30.28,src/flight/FlightApp.cpp:194,creates a 'Loading' trace event; initializes g_startupTrace/g_shutdownTrace
+0x00401090,128,FileVersionInfo::GetFileVersion,game,reconstructed,,src/flight/FlightApp.cpp:73,VS_FIXEDFILEINFO file version; this in EDX
+0x00401110,128,FileVersionInfo::GetVersion,game,reconstructed,,src/flight/FlightApp.cpp:98,"same fields as GetFileVersion, separate body"
+0x00401190,121,FileVersionInfo::GetFileVersionString,game,reconstructed,21.14,src/flight/FlightApp.cpp:123,%u.%u.%u.%u into wchar_t[32]
+0x00401210,135,FileVersionInfo::Load,game,reconstructed,44.60,src/flight/FlightApp.cpp:137,this in EDI
+0x004012a0,134,FileVersionInfo::LoadFromCurrentModule,game,reconstructed,,src/flight/FlightApp.cpp:159,this in ECX
+0x00401330,179,FileVersionInfo::GetProductName,game,reconstructed,40.24,src/flight/FlightApp.cpp:171,\StringFileInfo\%04x%04x\ProductName into wchar_t[128]
+0x004013f0,262,CreateLoadingTrace,game,reconstructed,30.28,src/flight/FlightApp.cpp:195,creates a 'Loading' trace event; initializes g_startupTrace/g_shutdownTrace
 0x00401500,35,`vector destructor iterator',crt,library,,,compiler generated
-0x00401530,6,FlightApp::GetMessageMap,game,matching,100.00,src/flight/FlightApp.cpp:252,returns 0x0100d5f0; vtable slot 12
-0x00401540,100,FlightApp::FlightApp,game,reconstructed,72.00,src/flight/FlightApp.cpp:413,"specialized by LTCG for theApp: this is the constant &theApp, returns it"
-0x004015b0,38,FlightApp::`scalar deleting destructor',game,reconstructed,62.50,src/flight/FlightApp.cpp:426,vtable slot 1; frees with _aligned_free
-0x004015e0,360,FlightApp::~FlightApp,game,reconstructed,75.00,src/flight/FlightApp.cpp:430,"LTCG custom convention: this in EDI; closes event at +0xb8, cleanup of +0xbc uses GetCommandLineW"
-0x00401750,386,FlightApp::ExitInstance,game,reconstructed,61.67,src/flight/FlightApp.cpp:455,vtable slot 28
-0x004018e0,1400,FlightApp::InitInstance,game,reconstructed,41.56,src/flight/FlightApp.cpp:503,vtable slot 22
-0x00401e60,215,FlightApp::Run,game,matching,100.00,src/flight/FlightApp.cpp:606,vtable slot 23
-0x00401f50,371,ShowMessageBox,game,reconstructed,75.52,src/flight/FlightApp.cpp:625,localized alert box (IDS_ALERT_GDIPLUS); host callback slot 0x10
-0x004020d0,326,ApplyPlatformOverride,game,reconstructed,43.21,src/flight/FlightApp.cpp:672,reads config entry 0x1e and compares it with Steam/GFWL; result unused
-0x00402220,1304,RegisterModules,,matching,100.00,src/flight/FlightApp.cpp:712,
+0x00401530,6,FlightApp::GetMessageMap,game,matching,100.00,src/flight/FlightApp.cpp:253,returns 0x0100d5f0; vtable slot 12
+0x00401540,100,FlightApp::FlightApp,game,reconstructed,72.00,src/flight/FlightApp.cpp:370,"specialized by LTCG for theApp: this is the constant &theApp, returns it"
+0x004015b0,38,FlightApp::`scalar deleting destructor',game,reconstructed,62.50,src/flight/FlightApp.cpp:383,vtable slot 1; frees with _aligned_free
+0x004015e0,360,FlightApp::~FlightApp,game,reconstructed,75.00,src/flight/FlightApp.cpp:387,"LTCG custom convention: this in EDI; closes event at +0xb8, cleanup of +0xbc uses GetCommandLineW"
+0x00401750,386,FlightApp::ExitInstance,game,reconstructed,61.67,src/flight/FlightApp.cpp:412,vtable slot 28
+0x004018e0,1400,FlightApp::InitInstance,game,reconstructed,41.56,src/flight/FlightApp.cpp:460,vtable slot 22
+0x00401e60,215,FlightApp::Run,game,matching,100.00,src/flight/FlightApp.cpp:563,vtable slot 23
+0x00401f50,371,ShowMessageBox,game,reconstructed,75.52,src/flight/FlightApp.cpp:582,localized alert box (IDS_ALERT_GDIPLUS); host callback slot 0x10
+0x004020d0,326,ApplyPlatformOverride,game,reconstructed,43.21,src/flight/FlightApp.cpp:629,reads config entry 0x1e and compares it with Steam/GFWL; result unused
+0x00402220,1304,RegisterModules,,matching,100.00,src/flight/FlightApp.cpp:669,
 0x00402740,35,,game,identified,,,GetService<T> out-of-line instantiation (ppv in EDX)
 0x00402770,35,,game,identified,,,GetService<T> out-of-line instantiation (ppv in EDX)
 0x004027a0,35,,game,identified,,,GetService<T> out-of-line instantiation (ppv in EDX)
@@ -1211,7 +1211,7 @@ va,size,name,origin,status,match,source,note
 0x0045a5c0,199,,,unknown,,,
 0x0045a662,22,,,unknown,,,
 0x0045a6c0,376,,,unknown,,,
-0x0045a840,37,,,unknown,,,
+0x0045a840,37,Log_Write,game,identified,11.11,,"(category, flags, reserved, message)"
 0x0045a870,84,,,unknown,,,
 0x0045a8d0,65,,,unknown,,,
 0x0045a930,301,,,unknown,,,
@@ -10716,15 +10716,15 @@ va,size,name,origin,status,match,source,note
 0x006f3e00,188,,,unknown,,,
 0x006f3e97,22,,,unknown,,,
 0x006f3ee0,42,,,unknown,,,
-0x006f3f10,116,,,unknown,,,
+0x006f3f10,116,SetHostCallbacks,game,reconstructed,,src/engine/Application.cpp:131,callbacks in EAX (LTCG)
 0x006f3f90,270,,,unknown,,,
 0x006f40a0,129,,,unknown,,,
-0x006f4130,65,,,unknown,,,
-0x006f4180,688,Engine_Initialize,game,identified,0.87,,"engine initialization, takes start-up parameter block (see notes/flight.exe/flightapp.md)"
+0x006f4130,65,RegisterApplicationModule,game,reconstructed,,src/engine/Application.cpp:138,
+0x006f4180,688,Engine_Initialize,game,reconstructed,65.85,src/engine/Application.cpp:150,"engine initialization, takes start-up parameter block (see notes/flight.exe/flightapp.md)"
 0x006f4430,365,,,unknown,,,
 0x006f45a0,151,,,unknown,,,
-0x006f4640,1994,,,unknown,,,
-0x006f4e40,665,Engine_Shutdown,game,identified,0.97,,
+0x006f4640,1994,Application_Startup,game,identified,0.72,,"main start-up, 1994 bytes ('Application: Initializing')"
+0x006f4e40,665,Engine_Shutdown,game,reconstructed,71.22,src/engine/Application.cpp:189,
 0x006f50e0,101,,,unknown,,,
 0x006f5150,260,,,unknown,,,
 0x006f5260,339,,,unknown,,,
@@ -10743,10 +10743,10 @@ va,size,name,origin,status,match,source,note
 0x006f67b0,157,,,unknown,,,
 0x006f6850,125,,,unknown,,,
 0x006f68d0,137,,,unknown,,,
-0x006f6960,67,,,unknown,,,
+0x006f6960,67,SetApplicationName,game,identified,6.90,,StringCchCopyW into g_applicationName (0x0117de00); name in ECX
 0x006f69b0,86,,,unknown,,,
 0x006f6a30,710,,,unknown,,,
-0x006f6d10,85,,,unknown,,,
+0x006f6d10,85,Func_006f6d10,game,identified,0.00,,
 0x006f6d70,340,,,unknown,,,
 0x006f6ed0,104,,,unknown,,,
 0x006f6f40,81,,,unknown,,,
@@ -10987,7 +10987,7 @@ va,size,name,origin,status,match,source,note
 0x0070a090,134,,,unknown,,,
 0x0070a120,105,,,unknown,,,
 0x0070a190,94,,,unknown,,,
-0x0070a1f0,131,,,unknown,,,
+0x0070a1f0,131,Func_0070a1f0,game,identified,5.13,,
 0x0070a2b0,24,,,unknown,,,
 0x0070a2d0,29,,,unknown,,,
 0x0070a2f0,29,,,unknown,,,
@@ -11398,7 +11398,7 @@ va,size,name,origin,status,match,source,note
 0x0071f8c0,194,,,unknown,,,
 0x0071f990,181,,,unknown,,,
 0x0071fa50,252,,,unknown,,,
-0x0071fb50,195,,,unknown,,,
+0x0071fb50,195,WindowLoop_Stop,game,identified,0.00,,
 0x0071fc20,129,,,unknown,,,
 0x0071fcb0,129,,,unknown,,,
 0x0071fd40,139,,,unknown,,,
@@ -11467,7 +11467,7 @@ va,size,name,origin,status,match,source,note
 0x007222f0,184,,,unknown,,,
 0x007223b0,179,,,unknown,,,
 0x00722470,217,,,unknown,,,
-0x00722550,78,,,unknown,,,
+0x00722550,78,Func_00722550,game,identified,8.00,,
 0x007225a0,30,,,unknown,,,
 0x007225c0,248,,,unknown,,,
 0x007226c0,203,,,unknown,,,
@@ -25209,7 +25209,7 @@ va,size,name,origin,status,match,source,note
 0x00a557a0,338,,,unknown,,,
 0x00a55900,277,,,unknown,,,
 0x00a55a20,397,,,unknown,,,
-0x00a55bb0,1321,,,unknown,,,
+0x00a55bb0,1321,Func_00a55bb0,game,identified,0.00,,
 0x00a560e0,1150,,,unknown,,,
 0x00a56570,132,,,unknown,,,
 0x00a56600,88,Func_00a56600,game,identified,6.67,,
@@ -25303,7 +25303,7 @@ va,size,name,origin,status,match,source,note
 0x00a5a3c0,82,,,unknown,,,
 0x00a5a420,88,,,unknown,,,
 0x00a5a480,40,,,unknown,,,
-0x00a5a4b0,193,,,unknown,,,
+0x00a5a4b0,193,RegisterModuleInfo,game,identified,3.39,,takes a 0x1c-byte registration in EAX
 0x00a5a580,15,,,unknown,,,
 0x00a5a590,51,,,unknown,,,
 0x00a5a5d0,104,,,unknown,,,
@@ -31613,7 +31613,7 @@ va,size,name,origin,status,match,source,note
 0x00c089e0,324,,,unknown,,,
 0x00c08b30,342,,,unknown,,,
 0x00c08c90,97,,,unknown,,,
-0x00c08d00,85,,,unknown,,,
+0x00c08d00,85,Func_00c08d00,game,identified,6.25,,
 0x00c08d60,15,,,unknown,,,
 0x00c08d70,88,,,unknown,,,
 0x00c08dd0,76,,,unknown,,,
@@ -31657,7 +31657,7 @@ va,size,name,origin,status,match,source,note
 0x00c0d900,182,,,unknown,,,
 0x00c0d9c0,2152,,,unknown,,,
 0x00c0e230,47,,,unknown,,,
-0x00c0e260,113,,,unknown,,,
+0x00c0e260,113,Func_00c0e260,game,identified,5.13,,
 0x00c0e2e0,923,,,unknown,,,
 0x00c0e680,66,,,unknown,,,
 0x00c0e6d0,235,,,unknown,,,
@@ -31754,7 +31754,7 @@ va,size,name,origin,status,match,source,note
 0x00c14aa0,78,,,unknown,,,
 0x00c14af0,535,,,unknown,,,
 0x00c14d10,23,,,unknown,,,
-0x00c14d30,95,,,unknown,,,
+0x00c14d30,95,Func_00c14d30,game,identified,5.00,,
 0x00c14d90,76,,,unknown,,,
 0x00c14de0,104,,,unknown,,,
 0x00c14e50,104,,,unknown,,,
@@ -59341,10 +59341,10 @@ va,size,name,origin,status,match,source,note
 0x00f64930,10,,,unknown,,,
 0x00f64960,10,,,unknown,,,
 0x00f64990,10,,,unknown,,,
-0x00f649c0,34,`dynamic initializer for 'g_startupTrace'',game,reconstructed,81.82,src/flight/FlightApp.cpp:216,"CreateLoadingTrace(L""Boot"")"
-0x00f649f0,34,`dynamic initializer for 'g_shutdownTrace'',game,reconstructed,90.91,src/flight/FlightApp.cpp:222,"CreateLoadingTrace(L""AppShutdown"")"
-0x00f64a20,,`dynamic initializer for 'g_mainWnd'',game,matching,100.00,src/flight/FlightApp.cpp:231,CWnd::CWnd + atexit
-0x00f64a40,,`dynamic initializer for 'theApp'',game,matching,100.00,src/flight/FlightApp.cpp:241,calls FlightApp::FlightApp + atexit
+0x00f649c0,34,`dynamic initializer for 'g_startupTrace'',game,reconstructed,81.82,src/flight/FlightApp.cpp:217,"CreateLoadingTrace(L""Boot"")"
+0x00f649f0,34,`dynamic initializer for 'g_shutdownTrace'',game,reconstructed,90.91,src/flight/FlightApp.cpp:223,"CreateLoadingTrace(L""AppShutdown"")"
+0x00f64a20,,`dynamic initializer for 'g_mainWnd'',game,matching,100.00,src/flight/FlightApp.cpp:232,CWnd::CWnd + atexit
+0x00f64a40,,`dynamic initializer for 'theApp'',game,matching,100.00,src/flight/FlightApp.cpp:242,calls FlightApp::FlightApp + atexit
 0x00f64ba0,62,,,unknown,,,
 0x00f64be0,99,,,unknown,,,
 0x00f64df0,30,,,unknown,,,
@@ -59445,8 +59445,8 @@ va,size,name,origin,status,match,source,note
 0x00f75260,52,,,unknown,,,
 0x00f7a670,51,,,unknown,,,
 0x00f7ec13,18,`dynamic initializer for '_afxInitAppState'',mfc,library,,,mfcs100u.lib(appmodul.obj) ??__E_afxInitAppState@@YAXXZ
-0x00f7ee90,11,`dynamic atexit destructor for 'g_mainWnd'',game,reconstructed,66.67,src/flight/FlightApp.cpp:234,
-0x00f7eea0,13,`dynamic atexit destructor for 'theApp'',game,reconstructed,0.00,src/flight/FlightApp.cpp:244,calls ~FlightApp with this in EDI
+0x00f7ee90,11,`dynamic atexit destructor for 'g_mainWnd'',game,reconstructed,66.67,src/flight/FlightApp.cpp:235,
+0x00f7eea0,13,`dynamic atexit destructor for 'theApp'',game,reconstructed,0.00,src/flight/FlightApp.cpp:245,calls ~FlightApp with this in EDI
 0x00f7eeb0,86,,,unknown,,,
 0x00f7ef10,26,,,unknown,,,
 0x00f7ef30,86,,,unknown,,,

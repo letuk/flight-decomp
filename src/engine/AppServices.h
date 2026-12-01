@@ -1,10 +1,12 @@
-#ifndef FLIGHT_STARTUPSERVICES_H
-#define FLIGHT_STARTUPSERVICES_H
+#ifndef ENGINE_APPSERVICES_H
+#define ENGINE_APPSERVICES_H
 
 #include <windows.h>
 #include <unknwn.h>
 
-// Interfaces used by FlightApp. GUIDs are the ones the original passes to the
+#include "Localization.h"
+
+// Application services queried from the service registry. GUIDs are the ones the original passes to the
 // service registry; interface names and roles are reconstructions. Methods
 // beyond IUnknown are __thiscall C++ virtuals. Unused slots are placeholders.
 
@@ -89,13 +91,4 @@ public:
     virtual void Slot10() = 0; // vtable+0x28
 };
 
-// Localized string table (Flight.exe 0x01485c30).
-class ILocalizedStrings {
-public:
-    virtual void Slot00() = 0;
-    virtual void Slot01() = 0;
-    virtual void Slot02() = 0;
-    virtual const wchar_t* GetString(const wchar_t* id) = 0; // vtable+0x0c
-};
-
-#endif // FLIGHT_STARTUPSERVICES_H
+#endif // ENGINE_APPSERVICES_H
