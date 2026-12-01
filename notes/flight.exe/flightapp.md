@@ -161,3 +161,15 @@ Findings from this round:
   name. `scripts/inventory.py export-reccmp` writes
   `inventory/flight.exe/reccmp-data.csv`, which `reccmp-project.yml` loads.
   With it `Run` and `RegisterModules` reach 100%.
+
+### Open differences in InitInstance (42%)
+
+* LTCG inlines `FileVersionInfo::LoadFromCurrentModule` (with its MAX_PATH
+  buffer, frame 0x408 instead of 0x200) and `GetVersion` into `InitInstance`;
+  the original calls both. The same happens to `Mem_AllocZeroed` and
+  `GetFileVersion`. The original's inliner apparently had less budget left
+  (larger callers or more inlined code elsewhere); this needs more of the
+  surrounding code, not `__declspec(noinline)`.
+* `EtwProvider::IsEnabled` is a placeholder with a standard `__thiscall`; the
+  original passes provider and descriptor in EAX/EDX (LTCG custom
+  convention), which changes the register allocation of the whole prologue.
