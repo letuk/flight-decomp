@@ -59,5 +59,5 @@
 Ghidra 12.1.4 headless analysis (584 s) found 59,851 functions (183 thunks)
 covering 0xa476a1 bytes of code. Only Ghidra's generic VS FID databases were
 available, so nearly all functions remain unnamed. See
-[the summary](../inventory/flight.exe.functions-summary.md). The Ghidra project
+the [inventory](../../inventory/flight.exe/SUMMARY.md). The Ghidra project
 is `ghidra/flight.gpr`; re-run with `scripts/ghidra-analyze.sh`.

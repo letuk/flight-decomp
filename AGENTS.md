@@ -6,8 +6,6 @@
 - Keep the naming of scripts and other tooling that gets reused for other binaries general.
 - Write documentation always in english
 
-# Analysis
-- Keep the found parts like functions, types and structures in an inventory where they are linked with their respective adresses
 
 # Source reconstruction
 

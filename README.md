@@ -12,10 +12,10 @@ SHA-256 `4c21642b28a960738eb311ef780ecafcaad4e9feca3c1dcf191e2d2315949282`.
 ```text
 .
 ├── src/flight/          Reconstructed source for Flight.exe
-├── notes/               Findings, toolchain evidence and the inventory
+├── inventory/           Address inventory per module (CSV, source of truth)
+├── notes/               Findings and toolchain evidence
 │   ├── toolchain.md     Original build environment and required tooling
-│   ├── flight.exe/      Module analysis notes
-│   └── inventory/       Functions, types and structures with their addresses
+│   └── flight.exe/      Module analysis notes
 ├── scripts/             Reusable analysis tooling (PE info, strings, Ghidra)
 ├── cmake/               reccmp CMake helpers
 ├── original/            Original game files (local only, ignored)
@@ -50,6 +50,12 @@ cmake --build build
 ```
 
 Run `reccmp-reccmp` from the `build` directory (it reads `reccmp-build.yml`).
+
+## Inventory
+
+Known functions, globals and types live in `inventory/<module>/*.csv`; see
+[inventory/README.md](inventory/README.md) for the columns and the
+seed/sync/report workflow.
 
 ## Conventions
 

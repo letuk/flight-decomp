@@ -1,0 +1,10 @@
+va,size,name,type,origin,source,note
+0x00f89f6c,4,__imp_AfxWinMain,IAT,mfc,,mfc100u.dll ordinal 2089
+0x00f89f9c,4,__imp_CWinApp::CWinApp,IAT,mfc,,mfc100u.dll ordinal 890
+0x0100d5f0,8,FlightApp::messageMap,AFX_MSGMAP,game,,"base CWinApp::GetThisMessageMap, empty entries"
+0x0100d5f8,22,s_FLIGHTMAIN,wchar_t[11],game,,"L""FLIGHTMAIN"" event name"
+0x01160a00,4,__security_cookie,uintptr_t,crt,,
+0x014852d0,0xc4,theApp,FlightApp,game,src/flight/FlightApp.cpp:5,constructed at 0x00401540
+0x01485388,4,theApp.m_hInstanceEvent,HANDLE,game,,FlightApp+0xb8; named event FLIGHTMAIN
+0x0148538c,4,theApp.m_unkBC,void*,game,,"FlightApp+0xbc; zeroed in ctor, released in dtor"
+0x01485390,4,theApp.m_unkC0,void*,game,,FlightApp+0xc0; zeroed in ctor
