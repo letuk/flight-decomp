@@ -90,7 +90,7 @@ and are not matching targets.
 
 ### Known toolchain defect
 
-The KB2519277 compiler update omits `VC\includemmintrin.h`, which
+The KB2519277 compiler update omits `VC\include\ammintrin.h`, which
 `intrin.h` (and therefore `<vector>`, `<map>`) includes. The SP1 version was
 taken as a whole file from `VC10sp1-KB983509-x86.msp` on `VS2010SP1dvd1.iso`
 (`FL_ammintrin_h_x86_ln`) into `tools/vc100/include/ammintrin.h`.
